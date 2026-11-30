@@ -38,12 +38,22 @@ def check_left(cell: int) -> bool:
     return (cell & Direction.LEFT) == Direction.LEFT
 
 
-def draw_top(row: list[str]) -> None:
+def draw_top(row: list[int | str]) -> None:
+    print("⢰", end="")
     for cell in row:
-        num = int(cell, 16)
+        if isinstance(cell, str):
+            num = int(cell, 16)
+        else:
+            num = cell
 
-        if check_left(num):
+        if num < 0 or num > 0b1111:
+            print(f"{Color.GREEN}XXX{Color.RED}", end="")
+            continue
+
+        if check_left(num) and check_up(num):
             print("⡶", end="")
+        elif check_left(num) and not check_up(num):
+            print("⡆", end="")
         else:
             print("⠶", end="")
 
@@ -52,16 +62,26 @@ def draw_top(row: list[str]) -> None:
         else:
             print(" ", end="")
 
-        if check_right(num):
+        if check_right(num) and check_up(num):
             print("⢶", end="")
+        elif check_right(num) and not check_up(num):
+            print("⢰", end="")
         else:
             print("⠶", end="")
-    print()
+    print("⡆")
 
 
-def draw_middle(row: list[str]) -> None:
+def draw_middle(row: list[int | str]) -> None:
+    print("⢸", end="")
     for cell in row:
-        num = int(cell, 16)
+        if isinstance(cell, str):
+            num = int(cell, 16)
+        else:
+            num = cell
+
+        if num < 0 or num > 0b1111:
+            print(f"{Color.GREEN}{num:03d}{Color.RED}", end="")
+            continue
 
         if check_left(num):
             print("⡇", end="")
@@ -71,20 +91,35 @@ def draw_middle(row: list[str]) -> None:
         if num == 15:
             print(f"{Color.YELLOW}●{Color.RED}", end="")
         else:
-            print(f"{Color.BLUE}{cell}{Color.RED}", end="")
+            print(f"{Color.BLUE}{num:x}{Color.RED}", end="")
             # print(" ", end="")
 
         if check_right(num):
             print("⢸", end="")
         else:
             print(" ", end="")
-    print()
+    print("⡇")
 
 
-def draw_bottom(current_row: list[str], next_row: list[str]) -> None:
+def draw_bottom(
+        current_row: list[int | str],
+        next_row: list[int | str]) -> None:
+    print("⢸", end="")
     for index, cell in enumerate(current_row):
-        num = int(cell, 16)
-        next_num = int(next_row[index], 16)
+        if isinstance(cell, str):
+            num = int(cell, 16)
+        else:
+            num = cell
+
+        if num < 0 or num > 0b1111:
+            print(f"{Color.GREEN}XXX{Color.RED}", end="")
+            continue
+
+        next_cell = next_row[index]
+        if isinstance(next_cell, str):
+            next_num = int(next_cell, 16)
+        else:
+            next_num = next_cell
 
         if (num & 0b1100) == 0b1100 and (next_num & 0b1001) == 0b1001:
             print("⡷", end="")
@@ -176,12 +211,20 @@ def draw_bottom(current_row: list[str], next_row: list[str]) -> None:
             print(" ", end="")
         else:
             print("C", end="")
-    print()
+    print("⡇")
 
 
-def draw_last_bottom(row: list[str]) -> None:
+def draw_last_bottom(row: list[int | str]) -> None:
+    print("⠸", end="")
     for cell in row:
-        num = int(cell, 16)
+        if isinstance(cell, str):
+            num = int(cell, 16)
+        else:
+            num = cell
+
+        if num < 0 or num > 0b1111:
+            print(f"{Color.GREEN}XXX{Color.RED}", end="")
+            continue
 
         if check_left(num):
             print("⠷", end="")
@@ -197,10 +240,10 @@ def draw_last_bottom(row: list[str]) -> None:
             print("⠾", end="")
         else:
             print("⠶", end="")
-    print()
+    print("⠇")
 
 
-def draw_maze(grid: list[list[str]]) -> None:
+def draw_maze(grid: list[list[int | str]]) -> None:
     draw_top(grid[0])
     for index, row in enumerate(grid[:-1]):
         draw_middle(row)
@@ -210,8 +253,8 @@ def draw_maze(grid: list[list[str]]) -> None:
 
 
 def main() -> None:
-    grid: list[list[str]] = [
-        ['d', '5', '3', '9', '5', '5', '3', '9', '5', '3'],
+    grid: list[list[int | str]] = [
+        ['d', '5', '3', '9', '5', '5', '3', '9', '5',  10],
         ['9', '3', 'c', '6', 'd', '3', 'c', '6', 'b', 'a'],
         ['a', 'c', '5', '3', '9', '2', '9', '5', '2', 'a'],
         ['a', 'd', '5', '4', '6', 'e', 'c', '3', 'c', '6'],
@@ -220,8 +263,14 @@ def main() -> None:
         ['c', '5', '6', 'a', 'c', '5', '3', 'c', '6', 'a'],
         ['9', '7', '9', '6', 'd', '3', 'c', '5', '5', '6'],
         ['a', '9', '6', '9', '5', '4', '5', '5', '3', 'b'],
-        ['c', '4', '5', '6', 'd', '5', '5', '5', '4', '6'],
+        ['c', '4', '5', '6', 'd', '5', '5', '5', '4',  16],
     ]
+    # grid: list[list[int]] = [
+    #     [1, 5, 8, 9],
+    #     [1, 5, 8, 9],
+    #     [1, 5, 8, 9],
+    #     [1, 5, 8, 9],
+    # ]
 
     print(Color.RED, end="")
     draw_maze(grid)
