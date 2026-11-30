@@ -1,4 +1,4 @@
-from using_types import MazeConfig
+from maze_config import MazeConfig
 
 
 def draw_four(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
