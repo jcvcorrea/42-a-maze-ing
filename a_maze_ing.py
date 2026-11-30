@@ -1,5 +1,4 @@
-from using_types import ConfigValue
-from using_types import MazeConfig
+from maze_config import ConfigValue, MazeConfig
 import sys
 from typing import Tuple
 import maze_grid
@@ -20,7 +19,7 @@ def main() -> None:
 
     try:
         with open(sys.argv[1], "r") as file:
-            lines = file.readlines()
+            lines = file.readlines() # ["linha1", "linha2", ..., ""]
     except FileNotFoundError as file_error:
         return print(file_error)
     except PermissionError as perm_error:
