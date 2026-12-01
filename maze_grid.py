@@ -2,29 +2,29 @@ from maze_config import MazeConfig
 
 
 def draw_four(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
-    maze[center_ft-2][between_ft-3] = 99
-    maze[center_ft-1][between_ft-3] = 99
-    maze[center_ft-2][between_ft-1] = 99
-    maze[center_ft-1][between_ft-1] = 99
-    maze[center_ft][between_ft-1] = 99
-    maze[center_ft][between_ft-2] = 99
-    maze[center_ft][between_ft-3] = 99
-    maze[center_ft+1][between_ft-1] = 99
-    maze[center_ft+2][between_ft-1] = 99
+    maze[center_ft-2][between_ft-3] = 15
+    maze[center_ft-1][between_ft-3] = 15
+    maze[center_ft-2][between_ft-1] = 15
+    maze[center_ft-1][between_ft-1] = 15
+    maze[center_ft][between_ft-1] = 15
+    maze[center_ft][between_ft-2] = 15
+    maze[center_ft][between_ft-3] = 15
+    maze[center_ft+1][between_ft-1] = 15
+    maze[center_ft+2][between_ft-1] = 15
 
 
 def draw_two(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
-    maze[center_ft][between_ft+1] = 99
-    maze[center_ft][between_ft+2] = 99
-    maze[center_ft][between_ft+3] = 99
-    maze[center_ft-2][between_ft+1] = 99
-    maze[center_ft-2][between_ft+2] = 99
-    maze[center_ft-2][between_ft+3] = 99
-    maze[center_ft-1][between_ft+3] = 99
-    maze[center_ft+1][between_ft+1] = 99
-    maze[center_ft+2][between_ft+1] = 99
-    maze[center_ft+2][between_ft+2] = 99
-    maze[center_ft+2][between_ft+3] = 99
+    maze[center_ft][between_ft+1] = 15
+    maze[center_ft][between_ft+2] = 15
+    maze[center_ft][between_ft+3] = 15
+    maze[center_ft-2][between_ft+1] = 15
+    maze[center_ft-2][between_ft+2] = 15
+    maze[center_ft-2][between_ft+3] = 15
+    maze[center_ft-1][between_ft+3] = 15
+    maze[center_ft+1][between_ft+1] = 15
+    maze[center_ft+2][between_ft+1] = 15
+    maze[center_ft+2][between_ft+2] = 15
+    maze[center_ft+2][between_ft+3] = 15
 
 
 def insert_ft_entry_exit(
@@ -40,8 +40,8 @@ def insert_ft_entry_exit(
     print(center_ft)
     draw_four(maze, center_ft, between_ft)
     draw_two(maze, center_ft, between_ft)
-    if (maze[config.entry["y"]][config.entry["x"]] == 99 or
-            maze[config.exit["y"]][config.exit["x"]] == 99):
+    if (maze[config.entry["y"]][config.entry["x"]] == 15 or
+            maze[config.exit["y"]][config.exit["x"]] == 15):
         raise ValueError("Erro: Entrada ou Saída coincide com 42")
     else:
         maze[config.entry["y"]][config.entry["x"]] = 77
@@ -72,9 +72,9 @@ def maze_generator(config: MazeConfig) -> list[list[int]]:
     for y in range(config.height):
         row = []
         for x in range(config.width):
-            row.append(15)
+            row.append(0)
         maze.append(row)
 
     insert_ft_entry_exit(maze, config)
-    print_maze(maze)
+    # print_maze(maze)
     return maze

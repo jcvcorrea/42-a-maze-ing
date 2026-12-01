@@ -1,7 +1,8 @@
 from maze_config import ConfigValue, MazeConfig
 import sys
 from typing import Tuple
-import maze_grid
+from maze_grid import maze_generator
+from test_graph import draw_maze
 
 
 def main() -> None:
@@ -79,16 +80,18 @@ def main() -> None:
             perfect=perfect
             )
 
-    print_config(config)
-
     if None in config.values():
         print("Configuracao incompleta")
     else:
         print("Todos os valores validos")
     try:
-        maze_grid.maze_generator(maze_config)
+        grid = maze_generator(maze_config)
     except (ValueError) as maze_generator_error:
         return print(maze_generator_error)
+
+    draw_maze(grid)
+
+    
 
 
 def reading_config(
