@@ -1,5 +1,4 @@
 .vscode/
-test*
 .venv
 .mypy_cache
 __pycache__
