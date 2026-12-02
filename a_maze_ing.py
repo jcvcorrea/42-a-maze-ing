@@ -1,8 +1,7 @@
 from maze_config import ConfigValue, MazeConfig
-import sys
-from typing import Tuple
 from maze_grid import maze_generator
-from test_graph import draw_maze
+from test_graph import draw_maze, draw_maze_with_snake
+import sys
 
 
 def main() -> None:
@@ -89,15 +88,16 @@ def main() -> None:
     except (ValueError) as maze_generator_error:
         return print(maze_generator_error)
 
-    draw_maze(grid)
+    # snake_body = [(0, 0), (0, 1)]
+    # draw_maze_with_snake(grid, snake_body)
 
-    
+    draw_maze(grid)
 
 
 def reading_config(
         lines: list[str],
         config: dict[str, ConfigValue]
-        ) -> Tuple[bool, str]:
+        ) -> tuple[bool, str]:
     try:
         for line in lines:
             if not line or line[0] == '\n' or line[0] == '#':
