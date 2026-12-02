@@ -177,6 +177,8 @@ def draw_bottom(
             print("⠷", end="")
         elif not (num & 0b1100) == 0b1100 and (next_num & 0b1001) == 0b1001:
             print("⡤", end="")
+        elif (num & 0b1100) == 0b1100 and not (next_num & 0b1001) == 0b1001:
+            print("⠓", end="")
         else:
             print("A", end="")
 
@@ -186,6 +188,8 @@ def draw_bottom(
             print(" ", end="")
         elif not check_down(num) and check_up(next_num):
             print("⠤", end="")
+        elif check_down(num) and not check_up(next_num):
+            print("⠒", end="")
         else:
             print("B", end="")
 
@@ -232,6 +236,8 @@ def draw_bottom(
             print(" ", end="")
         elif not (num & 0b0110) == 0b0110 and (next_num & 0b0011) == 0b0011:
             print("⢤", end="")
+        elif (num & 0b0110) == 0b0110 and not (next_num & 0b0011) == 0b0011:
+            print("⠚", end="")
         else:
             print("C", end="")
     print("⡇")
