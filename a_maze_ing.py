@@ -1,6 +1,6 @@
 from maze_config import MazeConfig
 from maze_grid import maze_generator
-from test_graph import draw_maze, draw_maze_with_snake
+from maze_graphics import draw_maze, draw_maze_with_snake
 import sys
 
 
@@ -22,15 +22,19 @@ def main() -> None:
     if not config.validate(): return 
     # config.print_config()
 
-    try:
-        grid = maze_generator(maze_config)
-    except (ValueError) as maze_generator_error:
-        return print(maze_generator_error)
+    # try:
+    grid = maze_generator(config)
+    if len(grid) == 0: return
+        
+    # except (ValueError) as maze_generator_error:
+    #     return print(maze_generator_error)
+
+    # print(grid)
 
     snake_body = [(0, 0), (0, 1)]
     draw_maze_with_snake(grid, snake_body)
 
-    # draw_maze(grid)
+    draw_maze(grid)
 
 
 if __name__ == "__main__":
