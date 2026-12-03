@@ -1,5 +1,3 @@
-from typing import TypeAlias
-
 class MazeConfig:
     def __init__(self) -> None:
         self.width: int | None = None
@@ -76,6 +74,12 @@ class MazeConfig:
         return valid
 
     def validate(self) -> bool:
+        if (
+                self.width is None or
+                self.height is None or
+                self.entry is None or
+                self.exit is None):
+            return False
         valid = True
         if (
                 not 0 <= self.entry["x"] < self.width or
