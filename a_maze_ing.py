@@ -1,7 +1,11 @@
 from maze_config import MazeConfig
 from maze_grid import maze_generator
 from maze_graphics import draw_maze, draw_maze_with_snake
+from maze_perfect import maze_move
+
 import sys
+import os
+import time
 
 
 def main() -> None:
@@ -31,10 +35,21 @@ def main() -> None:
 
     # print(grid)
 
-    snake_body = [(0, 0), (0, 1)]
+    i = 0
+    snake_body = [(config.entry["x"], config.entry["y"])]
+    snake_body = maze_move(config, snake_body, grid)
     draw_maze_with_snake(grid, snake_body)
+    while i < 1000:
+        time.sleep(0.05)
+        os.system("clear")
+        snake_body = maze_move(config, snake_body, grid)
+        draw_maze_with_snake(grid, snake_body)
+        i += 1
 
-    draw_maze(grid)
+    # snake_body = maze_move(config, snake_body, grid)
+    #
+    # draw_maze_with_snake(grid, snake_body)
+
 
 
 if __name__ == "__main__":

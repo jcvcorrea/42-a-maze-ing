@@ -11,7 +11,7 @@ class Color():
     GREEN = "\033[38;2;000;255;000m"
 
     # BLUE = "\033[34m"
-    BLUE = "\033[38;2;000;000;250m"
+    BLUE = "\033[38;2;144;213;255m"
 
     # YELLOW = "\033[33m"
     YELLOW = "\033[38;2;248;244;166m"
@@ -32,7 +32,7 @@ colors: dict[str, Color | str] = {
         "foreground": Color.ORANGE,
         "background": Color.WINE_BG,
         "snake_body": Color.YELLOW,
-        "snake_head": Color.GREEN,
+        "snake_head": Color.BLUE,
         "exit_point": Color.PURPLE,
         "hexa_chars": Color.WHITE,
         }
