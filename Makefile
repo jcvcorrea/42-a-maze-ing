@@ -28,7 +28,7 @@ install:
 	$(VENV)pip install mlx-2.2-py3-none-any.whl
 
 test-graph:
-	$(VENV)python3 test-graph.py
+	$(VENV)python3 test_graph.py
 
 
 .PHONY: run debug clean lint lint-strict install

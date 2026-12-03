@@ -1,14 +1,101 @@
 from typing import TypeAlias
-from dataclasses import dataclass
 
-ConfigValue: TypeAlias = int | str | bool | dict[str, int] | None
-
-
-@dataclass
 class MazeConfig:
-    width: int
-    height: int
-    entry: dict[str, int]
-    exit: dict[str, int]
-    output_file: str
-    perfect: bool
+    def __init__(self) -> None:
+        self.width: int | None = None
+        self.height: int | None = None
+        self.entry: dict[str, int] | None = None
+        self.exit: dict[str, int] | None = None
+        self.output_file: str | None = None
+        self.perfect: bool | None = None
+
+    def parse(self, lines: list[str]) -> bool:
+        for line in lines:
+            if not line or line[0] == '\n' or line[0] == '#':
+                continue
+            if line[-1] == '\n':
+                line = line[:-1]
+            if not (line.find("=") > 0 and not line[-1] == "="):
+                print("Ausência de chave ou valor em uma das "
+                      "linhas no arquivo de configuração")
+                return False
+            key = line[:line.find("=")].strip().lower()
+            value = line[line.find("=") + 1:].strip().lower()
+            if len(key) <= 0 or len(value) <= 0:
+                print("Chave ou valor vazio no arquivo de configuração")
+                return False
+            self.insert_key_value(key, value)
+        return self.all_valid()
+
+    def insert_key_value(self, key: str, value: str) -> None:
+        try:
+            if key == "width":
+                self.width = int(value)
+            elif key == "height":
+                self.height = int(value)
+            elif key == "entry":
+                self.entry = {
+                        "x": int(value[:value.find(",")]),
+                        "y": int(value[value.find(",") + 1:])
+                        }
+            elif key == "exit":
+                self.exit = {
+                        "x": int(value[:value.find(",")]),
+                        "y": int(value[value.find(",") + 1:])
+                        }
+            elif key == "output_file":
+                self.output_file = value
+            elif key == "perfect":
+                if value == "true":
+                    self.perfect = bool(1)
+                elif value == "false":
+                    self.perfect = bool(0)
+        except ValueError as e:
+            print(e)
+
+    def all_valid(self) -> bool:
+        valid = True
+        if self.width is None:
+            print("Faltando width válido")
+            valid = False
+        if self.height is None:
+            print("Faltando height válido")
+            valid = False
+        if self.entry is None:
+            print("Faltando entry válido")
+            valid = False
+        if self.exit is None:
+            print("Faltando exit válido")
+            valid = False
+        if self.output_file is None:
+            print("Faltando output_file válido")
+            valid = False
+        if self.perfect is None:
+            print("Faltando perfect válido")
+            valid = False
+        return valid
+
+    def validate(self) -> bool:
+        valid = True
+        if (
+                not 0 <= self.entry["x"] < self.width or
+                not 0 <= self.entry["y"] < self.height):
+            print("Erro de Configuração - Entrada impossível")
+            valid = False
+        if (not self.width > 8 or not self.height > 6):
+            print("Erro de Configuração - Maze menor que mínimo")
+            valid = False
+        if (
+                not 0 <= self.exit["x"] < self.width or
+                not 0 <= self.exit["y"] < self.height):
+            print("Erro de Configuração - Saída impossível")
+            valid = False
+        if self.entry == self.exit:
+            print("Erro de Configuração - Entrada e Saída iguais")
+            valid = False
+        return valid
+
+    def print_config(self) -> None:
+        config_dict = vars(self)
+        for key, value in config_dict.items():
+            print(f"{key}: {value} | Tipo: {type(value)}")
