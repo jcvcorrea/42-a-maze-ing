@@ -1,3 +1,6 @@
+from copy import deepcopy
+
+
 class Color():
     BACKGROUND = "\033[48;2;107;39;55m"
 
@@ -69,9 +72,6 @@ def draw_top(row: list[int | str]) -> None:
         else:
             num = cell
 
-        # if num == 16 or num == 17:
-        #     num = 0
-
         if num < 0 or num > 0b1111:
             num = 0
 
@@ -88,8 +88,6 @@ def draw_top(row: list[int | str]) -> None:
             print("⠶", end="")
         if not check_up(num):
             print("⠒", end="")
-        # else:
-        #     print("B", end="")
 
         if check_right(num) and check_up(num):
             print("⢶", end="")
@@ -119,7 +117,8 @@ def draw_middle(row: list[int | str]) -> None:
             continue
 
         if num < 0 or num > 0b1111:
-            print(f"{colors["exit_point"]}{num:03d}{colors["foreground"]}", end="")
+            print(f"{colors["exit_point"]}{num:03d}"
+                  f"{colors["foreground"]}", end="")
             continue
 
         if check_left(num):
@@ -127,11 +126,7 @@ def draw_middle(row: list[int | str]) -> None:
         else:
             print(" ", end="")
 
-        # if num == 15:
-        #     print(f"{Color.YELLOW}●{Color.RED}", end="")
-        # else:
         print(f"{colors["hexa_chars"]}{num:X}{colors["foreground"]}", end="")
-            # print(" ", end="")
 
         if check_right(num):
             print("⢸", end="")
@@ -149,9 +144,6 @@ def draw_bottom(
             num = int(cell, 16)
         else:
             num = cell
-
-        # if num == 16 or num == 17:
-        #     num = 0
 
         if num < 0 or num > 0b1111:
             num = 0
@@ -278,15 +270,12 @@ def draw_last_bottom(row: list[int | str]) -> None:
         else:
             num = cell
 
-        # if num == 16 or num == 17:
-        #     num = 0
-
         if num < 0 or num > 0b1111:
             num = 0
 
         if check_left(num):
             print("⠷", end="")
-        elif check_down(num): 
+        elif check_down(num):
             print("⠶", end="")
         else:
             print("⠤", end="")
@@ -295,12 +284,10 @@ def draw_last_bottom(row: list[int | str]) -> None:
             print("⠶", end="")
         if not check_down(num):
             print("⠤", end="")
-        # else:
-        #     print("B", end="")
 
         if check_right(num):
             print("⠾", end="")
-        elif check_down(num): 
+        elif check_down(num):
             print("⠶", end="")
         else:
             print("⠤", end="")
@@ -317,8 +304,10 @@ def draw_maze(grid: list[list[int | str]]) -> None:
     print(Color.RESET)
 
 
-def draw_maze_with_snake(grid: list[list[int | str]], snake_body: list[tuple[int, int]]) -> None:
-    grid_copy = grid
+def draw_maze_with_snake(
+        grid: list[list[int | str]],
+        snake_body: list[tuple[int, int]]) -> None:
+    grid_copy = deepcopy(grid)
     for coord in snake_body:
         if coord == snake_body[-1]:
             grid_copy[coord[1]][coord[0]] = 17
