@@ -1,7 +1,7 @@
 from maze_config import MazeConfig
 from maze_grid import maze_generator
-from maze_graphics import draw_maze_with_snake
-from maze_perfect import maze_move
+from maze_graphics import draw_maze_with_snake, draw_maze
+from maze_perfect import maze_move, build_path_walls
 
 import sys
 import os
@@ -37,13 +37,14 @@ def main() -> None:
     os.system("clear")
     draw_maze_with_snake(grid, snake_body)
     while snake_body[-1] != (config.exit["x"], config.exit["y"]):
-        time.sleep(0.1)
+        time.sleep(0.01)
         os.system("clear")
         maze_move(config, snake_body, grid)
         i += 1
         draw_maze_with_snake(grid, snake_body)
-        print(f"Counter: {i}")
-
+        print(f"Counter: {i}\n")
+    build_path_walls(grid, snake_body)
+    draw_maze(grid)
 
 if __name__ == "__main__":
     try:

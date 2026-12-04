@@ -18,7 +18,6 @@ def get_neighbors(
             maze[ny][nx] != 15
         ):
             valid_options.append((nx, ny))
-
     return valid_options
 
 
@@ -34,3 +33,30 @@ def maze_move(
         path[:] = path[:i + 1]
     else:
         path.append(next_position)
+
+
+def build_path_walls(
+    grid: list[list[int]],
+    path: list[tuple[int, int]]
+) -> None:
+    directions: dict[tuple[int, int], int] = {
+        (0, -1): 1,
+        (1, 0): 2,
+        (0, 1): 4,
+        (-1, 0): 8
+    }
+    for i, current in enumerate(path):
+        open_mask = 0
+        previous = path[i - 1] if i > 0 else None
+        following = path[i + 1] if i < len(path) - 1 else None
+        if following is not None:
+            dir_fx = following[0] - current[0]
+            dir_fy = following[1] - current[1]
+            open_mask |= directions[(dir_fx, dir_fy)]
+        if previous is not None:
+            dir_px = previous[0] - current[0]
+            dir_py = previous[1] - current[1]
+            open_mask |= directions[(dir_px, dir_py)]
+        wall_mask = 15 & ~open_mask
+        x, y = current
+        grid[y][x] = wall_mask

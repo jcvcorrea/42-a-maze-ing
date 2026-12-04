@@ -1,6 +1,5 @@
 PYTHON = python3
 NAME = a_maze_ing.py 
-EXTRA_FILES = maze_grid.py maze_config.py
 CONFIG = config.txt
 REMOVE = __pycache__ .mypy_cache
 VENV = .venv/bin/
@@ -25,10 +24,5 @@ lint-strict:
 install:
 	python3 -m venv .venv
 	$(VENV)python -m pip install -r requirements.txt
-	$(VENV)pip install mlx-2.2-py3-none-any.whl
-
-test-graph:
-	$(VENV)python3 test_graph.py
-
 
 .PHONY: run debug clean lint lint-strict install
