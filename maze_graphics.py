@@ -198,6 +198,12 @@ def draw_bottom(
             print("⡤", end="")
         elif (num & 0b1100) == 0b1100 and not (next_num & 0b1001) == 0b1001:
             print("⠓", end="")
+        elif check_left(num) and check_down(num):
+            print("⠒", end="")
+        elif not (num & 0b1100) == 0b1100 and not check_left(next_num) and check_up(next_num):
+            print("⠤", end="")
+        elif not check_left(num) and check_down(num) and not (next_num & 0b1001) == 0b1001:
+            print("⠒", end="")
         else:
             print("A", end="")
 
@@ -249,14 +255,21 @@ def draw_bottom(
         ):
             print("⢾", end="")
         elif (
-            not (num & 0b0110) == 0b0110
+            not check_right(num)
+            and check_down(num)
             and not (next_num & 0b0011) == 0b0011
         ):
-            print(" ", end="")
+            print("⠒", end="")
         elif not (num & 0b0110) == 0b0110 and (next_num & 0b0011) == 0b0011:
             print("⢤", end="")
         elif (num & 0b0110) == 0b0110 and not (next_num & 0b0011) == 0b0011:
             print("⠚", end="")
+        elif (num & 0b0110) == 0b0110 and not (next_num & 0b0011) == 0b0011:
+            print("⠚", end="")
+        elif not (num & 0b0110) == 0b0110 and check_up(next_num) and not check_right(next_num):
+            print("⠤", end="")
+        elif not (num & 0b0110) == 0b0110 and not (next_num & 0b0011) == 0b0011:
+            print(" ", end="")
         else:
             print("C", end="")
     print(f"⡇{Color.RESET}")

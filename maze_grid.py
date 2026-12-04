@@ -49,25 +49,6 @@ def insert_ft_entry_exit(
     return True
 
 
-# def print_maze(maze: list[list[int]]) -> None:
-#     RED = '\033[31m'
-#     GREEN = '\033[32m'
-#     BLUE = '\033[34m'
-#     RESET = '\033[0m'
-#
-#     for line in maze:
-#         for num in line:
-#             if num == 99:
-#                 print(f"{BLUE}{num}{RESET} ", end="")
-#             elif num == 77:
-#                 print(f"{GREEN}{num}{RESET} ", end="")
-#             elif num == 88:
-#                 print(f"{RED}{num}{RESET} ", end="")
-#             else:
-#                 print(f"{num} ", end="")
-#         print()
-
-
 def maze_generator(config: MazeConfig) -> list[list[int]]:
     maze = []
     for y in range(config.height):
@@ -80,5 +61,4 @@ def maze_generator(config: MazeConfig) -> list[list[int]]:
         print("Erro: Entrada ou Saída coincide com 42")
         return []
 
-    # print_maze(maze)
     return maze

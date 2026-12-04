@@ -37,12 +37,12 @@ def main() -> None:
     os.system("clear")
     draw_maze_with_snake(grid, snake_body)
     while snake_body[-1] != (config.exit["x"], config.exit["y"]):
-        time.sleep(0.01)
-        os.system("clear")
+        # time.sleep(0.01)
+        # os.system("clear")
         maze_move(config, snake_body, grid)
         i += 1
-        draw_maze_with_snake(grid, snake_body)
-        print(f"Counter: {i}\n")
+    draw_maze_with_snake(grid, snake_body)
+    print(f"Counter: {i}\n")
     build_path_walls(grid, snake_body)
     draw_maze(grid)
 
