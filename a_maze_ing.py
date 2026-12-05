@@ -1,6 +1,6 @@
 from maze_config import MazeConfig
 from maze_grid import maze_generator
-from maze_graphics import draw_maze_with_snake, draw_maze
+from maze_graphics import draw_maze
 from maze_perfect import maze_move, build_path_walls
 
 import sys
@@ -32,19 +32,27 @@ def main() -> None:
     if len(grid) == 0:
         return
 
-    i = 0
+    if (
+            not isinstance(config.entry, dict) or
+            not isinstance(config.entry, dict) or
+            not isinstance(config.exit, dict) or
+            not isinstance(config.exit, dict)):
+        return
     snake_body = [(config.entry["x"], config.entry["y"])]
     os.system("clear")
-    draw_maze_with_snake(grid, snake_body)
+    draw_maze(grid, snake_body)
+    i = 0
     while snake_body[-1] != (config.exit["x"], config.exit["y"]):
-        # time.sleep(0.01)
-        # os.system("clear")
+        if (i % 10) == 0:
+            time.sleep(0.1)
+            os.system("clear")
+            draw_maze(grid, snake_body)
+            print(f"Counter: {i}\n")
         maze_move(config, snake_body, grid)
         i += 1
-    draw_maze_with_snake(grid, snake_body)
-    print(f"Counter: {i}\n")
     build_path_walls(grid, snake_body)
     draw_maze(grid)
+
 
 if __name__ == "__main__":
     try:

@@ -26,6 +26,8 @@ def maze_move(
     path: list[tuple[int, int]],
     grid: list[list[int]]
 ) -> None:
+    if not isinstance(config.width, int) or not isinstance(config.height, int):
+        return
     options = get_neighbors(path[-1], config.width, config.height, grid)
     next_position = random.choice(options)
     if next_position in path:

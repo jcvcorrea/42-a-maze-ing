@@ -32,24 +32,33 @@ def insert_ft_entry_exit(
         config: MazeConfig
         ) -> bool:
 
+    if (
+            not isinstance(config.width, int) or
+            not isinstance(config.height, int) or
+            not isinstance(config.entry, dict) or
+            not isinstance(config.entry["x"], int) or
+            not isinstance(config.entry["y"], int) or
+            not isinstance(config.exit, dict) or
+            not isinstance(config.exit["x"], int) or
+            not isinstance(config.exit["y"], int)):
+        return False
     between_ft = (config.width // 2)
-    # print(config.width)
-    # print(between_ft)
     center_ft = (config.height // 2)
-    # print(config.height)
-    # print(center_ft)
     draw_four(maze, center_ft, between_ft)
     draw_two(maze, center_ft, between_ft)
-    if (maze[config.entry["y"]][config.entry["x"]] == 15 or
-            maze[config.exit["y"]][config.exit["x"]] == 15):
+    if (maze[config.entry["y"]][config.entry["x"]] != 0 or
+            maze[config.exit["y"]][config.exit["x"]] != 0):
         return False
-    else:
-        maze[config.entry["y"]][config.entry["x"]] = 77
-        maze[config.exit["y"]][config.exit["x"]] = 88
+    maze[config.entry["y"]][config.entry["x"]] = 77
+    maze[config.exit["y"]][config.exit["x"]] = 88
     return True
 
 
 def maze_generator(config: MazeConfig) -> list[list[int]]:
+    if (
+            not isinstance(config.width, int) or
+            not isinstance(config.height, int)):
+        return []
     maze = []
     for y in range(config.height):
         row = []
