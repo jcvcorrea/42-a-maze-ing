@@ -1,11 +1,8 @@
 from maze_config import MazeConfig
 from maze_grid import maze_generator
-from maze_graphics import draw_maze
-from maze_perfect import maze_move, build_path_walls
+from maze_perfect import apply_perfect
 
 import sys
-import os
-import time
 
 
 def main() -> None:
@@ -32,26 +29,40 @@ def main() -> None:
     if len(grid) == 0:
         return
 
-    if (
-            not isinstance(config.entry, dict) or
-            not isinstance(config.entry, dict) or
-            not isinstance(config.exit, dict) or
-            not isinstance(config.exit, dict)):
-        return
-    snake_body = [(config.entry["x"], config.entry["y"])]
-    os.system("clear")
-    draw_maze(grid, snake_body)
-    i = 0
-    while snake_body[-1] != (config.exit["x"], config.exit["y"]):
-        if (i % 10) == 0:
-            time.sleep(0.1)
-            os.system("clear")
-            draw_maze(grid, snake_body)
-            print(f"Counter: {i}\n")
-        maze_move(config, snake_body, grid)
-        i += 1
-    build_path_walls(grid, snake_body)
-    draw_maze(grid)
+    apply_perfect(grid, config)
+
+    menu(grid, config)
+
+
+def menu(grid: list[list[int]], config: MazeConfig) -> None:
+    choice = "0"
+    print_menu()
+    while True:
+        choice = input("Select an option: ")
+        match choice:
+            case "1":
+                print("Regenerating...")
+                grid = maze_generator(config)
+                if len(grid) == 0:
+                    break
+                apply_perfect(grid, config)
+                print_menu()
+            case "2":
+                print("Toggling path")
+            case "3":
+                print("Changing colors")
+            case "4":
+                break
+            case _:
+                print("Invalid")
+
+
+def print_menu() -> None:
+    print("=== A-Maze-ing ===")
+    print("1. Re-generate a new maze")
+    print("2. Show / Hide the shortest path")
+    print("3. Rotate the wall colors")
+    print("4. Quit")
 
 
 if __name__ == "__main__":

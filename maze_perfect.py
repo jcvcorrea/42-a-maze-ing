@@ -1,5 +1,9 @@
-import random
 from maze_config import MazeConfig
+from maze_graphics import draw_maze
+
+import random
+import os
+import time
 
 
 def get_neighbors(
@@ -62,3 +66,26 @@ def build_path_walls(
         wall_mask = 15 & ~open_mask
         x, y = current
         grid[y][x] = wall_mask
+
+
+def apply_perfect(grid: list[list[int]], config: MazeConfig) -> None:
+    if (
+            not isinstance(config.entry, dict) or
+            not isinstance(config.entry, dict) or
+            not isinstance(config.exit, dict) or
+            not isinstance(config.exit, dict)):
+        return
+    snake_body = [(config.entry["x"], config.entry["y"])]
+    i = 0
+    while snake_body[-1] != (config.exit["x"], config.exit["y"]):
+        maze_move(config, snake_body, grid)
+        i += 1
+        if (i % 5) == 0:
+            time.sleep(0.05)
+            os.system("clear")
+            draw_maze(grid, snake_body)
+            print(f"Counter: {i}\n")
+    os.system("clear")
+    build_path_walls(grid, snake_body)
+    draw_maze(grid)
+    print(f"Counter: {i}\n")
