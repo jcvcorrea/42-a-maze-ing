@@ -1,3 +1,7 @@
+# import random
+# import time
+
+
 class MazeConfig:
     def __init__(self) -> None:
         self.width: int | None = None
@@ -6,6 +10,7 @@ class MazeConfig:
         self.exit: dict[str, int] | None = None
         self.output_file: str | None = None
         self.perfect: bool | None = None
+        self.seed: int | None = None
 
     def parse(self, lines: list[str]) -> bool:
         for line in lines:
@@ -48,6 +53,8 @@ class MazeConfig:
                     self.perfect = bool(1)
                 elif value == "false":
                     self.perfect = bool(0)
+            elif key == "seed":
+                self.seed = int(value)
         except ValueError as e:
             print(e)
 
@@ -97,6 +104,12 @@ class MazeConfig:
         if self.entry == self.exit:
             print("Erro de Configuração - Entrada e Saída iguais")
             valid = False
+
+        # if self.seed is not None:
+        #     print("foi Seedado")
+        #     time.sleep(2)
+        #     random.seed(self.seed)
+
         return valid
 
     def print_config(self) -> None:

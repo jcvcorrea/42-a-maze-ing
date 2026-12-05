@@ -69,6 +69,10 @@ def build_path_walls(
 
 
 def apply_perfect(grid: list[list[int]], config: MazeConfig) -> None:
+    if config.seed is not None:
+        print("foi Seedado")
+        time.sleep(2)
+        random.seed(config.seed)
     if (
             not isinstance(config.entry, dict) or
             not isinstance(config.entry, dict) or
