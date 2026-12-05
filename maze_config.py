@@ -85,7 +85,8 @@ class MazeConfig:
                 self.width is None or
                 self.height is None or
                 self.entry is None or
-                self.exit is None):
+                self.exit is None or
+                self.output_file is None):
             return False
         valid = True
         if (
@@ -103,6 +104,9 @@ class MazeConfig:
             valid = False
         if self.entry == self.exit:
             print("Erro de Configuração - Entrada e Saída iguais")
+            valid = False
+        if self.output_file == "a_maze_ing.py":
+            print("Erro de Configuração - Nome de Output File inválido")
             valid = False
 
         # if self.seed is not None:
