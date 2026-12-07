@@ -49,8 +49,6 @@ def insert_ft_entry_exit(
     if (maze[config.entry["y"]][config.entry["x"]] != 0 or
             maze[config.exit["y"]][config.exit["x"]] != 0):
         return False
-    maze[config.entry["y"]][config.entry["x"]] = 77
-    maze[config.exit["y"]][config.exit["x"]] = 88
     return True
 
 

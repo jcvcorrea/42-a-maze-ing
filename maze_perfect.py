@@ -96,27 +96,41 @@ def apply_perfect(grid: list[list[int]], config: MazeConfig) -> None:
     os.system("clear")
     build_path_walls(grid, snake_body)
     draw_maze(grid)
-    complete_maze_branchs(grid, config)
+    complete_maze_branchs(grid, snake_body, config)
     print(f"Counter: {i}\n")
 
 
 def complete_maze_branchs(
     grid: list[list[int]],
+    snake_body: list[tuple[int, int]],
     config: MazeConfig) -> None:
     unconnected: list[tuple[int, int]] = []
+    connected: set[tuple[int, int]] = set(snake_body)
+    print(connected)
+    time.sleep(1)
     for y, row in enumerate(grid):
         for x, cell in enumerate(row):
             if grid[y][x] == 0:
                 unconnected.append((x,y))
-    random_start = random.choice(unconnected)
-    branch_path: list[tuple[int, int]] = [random_start]
-    x,y = branch_path[-1]
-    while grid[y][x] == 0:
-        maze_move(config, branch_path, grid)
-        x,y = branch_path[-1]        
-        time.sleep(0.05)
-        os.system("clear")
-        draw_maze(grid, branch_path)
-    build_path_walls(grid, branch_path)
+    while len(unconnected) > 0:
+        random_start = random.choice(unconnected)
+        branch_path: list[tuple[int, int]] = [random_start]
+        x,y = branch_path[-1]
+        while (x, y) not in connected:
+            maze_move(config, branch_path, grid)
+            x,y = branch_path[-1]        
+            # time.sleep(0.05)
+            # os.system("clear")
+            # draw_maze(grid, branch_path)
+        build_path_walls(grid, branch_path)
+        connected.update(branch_path)
+        unconnected: list[tuple[int, int]] = []
+        for y, row in enumerate(grid):
+            for x, cell in enumerate(row):
+                if grid[y][x] == 0 and (x, y) not in connected:
+                    unconnected.append((x,y))
+        # os.system("clear")
+        # draw_maze(grid)
+        # time.sleep(1)
     draw_maze(grid)
-
+    print(branch_path)

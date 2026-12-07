@@ -27,7 +27,7 @@ colors: dict[str, Color | str] = {
         "snake_body": Color.DARK_GREEN,
         "snake_head": Color.BLUE,
         "exit_point": Color.PURPLE,
-        "hexa_chars": Color.WHITE,
+        "hexa_chars": Color.ORANGE,
         }
 
 
@@ -110,7 +110,10 @@ def draw_middle(row: list[int]) -> None:
         else:
             print(" ", end="")
 
-        print(f"{colors["hexa_chars"]}{num:X}{colors["foreground"]}", end="")
+        if num == 15:
+            print(f"{colors["hexa_chars"]}▣{colors["foreground"]}", end="")
+        else:
+            print(" ", end="")
 
         if check_right(num):
             print("⢸", end="")
