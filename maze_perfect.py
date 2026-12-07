@@ -65,14 +65,18 @@ def build_path_walls(
             open_mask |= directions[(dir_px, dir_py)]
         wall_mask = 15 & ~open_mask
         x, y = current
-        grid[y][x] = wall_mask
+        if grid[y][x] == 0:
+            grid[y][x] = wall_mask
+        else:
+            grid[y][x] &= ~open_mask
+
 
 
 def apply_perfect(grid: list[list[int]], config: MazeConfig) -> None:
-    if config.seed is not None:
-        print("foi Seedado")
-        time.sleep(2)
-        random.seed(config.seed)
+    # if config.seed is not None:
+    #     print("foi Seedado")
+    #     time.sleep(2)
+    #     random.seed(config.seed)
     if (
             not isinstance(config.entry, dict) or
             not isinstance(config.entry, dict) or
@@ -84,12 +88,35 @@ def apply_perfect(grid: list[list[int]], config: MazeConfig) -> None:
     while snake_body[-1] != (config.exit["x"], config.exit["y"]):
         maze_move(config, snake_body, grid)
         i += 1
-        if (i % 5) == 0:
-            time.sleep(0.05)
-            os.system("clear")
-            draw_maze(grid, snake_body)
-            print(f"Counter: {i}\n")
+        # if (i % 5) == 0:
+            # time.sleep(0.05)
+            # os.system("clear")
+            # draw_maze(grid, snake_body)
+            # print(f"Counter: {i}\n")
     os.system("clear")
     build_path_walls(grid, snake_body)
     draw_maze(grid)
+    complete_maze_branchs(grid, config)
     print(f"Counter: {i}\n")
+
+
+def complete_maze_branchs(
+    grid: list[list[int]],
+    config: MazeConfig) -> None:
+    unconnected: list[tuple[int, int]] = []
+    for y, row in enumerate(grid):
+        for x, cell in enumerate(row):
+            if grid[y][x] == 0:
+                unconnected.append((x,y))
+    random_start = random.choice(unconnected)
+    branch_path: list[tuple[int, int]] = [random_start]
+    x,y = branch_path[-1]
+    while grid[y][x] == 0:
+        maze_move(config, branch_path, grid)
+        x,y = branch_path[-1]        
+        time.sleep(0.05)
+        os.system("clear")
+        draw_maze(grid, branch_path)
+    build_path_walls(grid, branch_path)
+    draw_maze(grid)
+

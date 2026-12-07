@@ -1,5 +1,5 @@
-# import random
-# import time
+import random
+import time
 
 
 class MazeConfig:
@@ -109,10 +109,10 @@ class MazeConfig:
             print("Erro de Configuração - Nome de Output File inválido")
             valid = False
 
-        # if self.seed is not None:
-        #     print("foi Seedado")
-        #     time.sleep(2)
-        #     random.seed(self.seed)
+        if self.seed is not None:
+            print("foi Seedado")
+            time.sleep(2)
+            random.seed(self.seed)
 
         return valid
 
