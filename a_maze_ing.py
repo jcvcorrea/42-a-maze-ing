@@ -83,9 +83,9 @@ def write_output(
     print(f"Salvando maze em {config.output_file}...")
     DIRECTIONS: dict[tuple[int, int], str] = {
             (0, -1): "S",
-            (1, 0): "L",
+            (1, 0): "W",
             (0, 1): "N",
-            (-1, 0): "R"
+            (-1, 0): "E"
         }
 
     if (
