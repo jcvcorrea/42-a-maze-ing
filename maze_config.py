@@ -6,8 +6,8 @@ class MazeConfig:
     def __init__(self) -> None:
         self.width: int | None = None
         self.height: int | None = None
-        self.entry: dict[str, int] | None = None
-        self.exit: dict[str, int] | None = None
+        self.entry: tuple[int, int] | None = None
+        self.exit: tuple[int, int] | None = None
         self.output_file: str | None = None
         self.perfect: bool | None = None
         self.seed: int | None = None
@@ -37,15 +37,13 @@ class MazeConfig:
             elif key == "height":
                 self.height = int(value)
             elif key == "entry":
-                self.entry = {
-                        "x": int(value[:value.find(",")]),
-                        "y": int(value[value.find(",") + 1:])
-                        }
+                self.entry = (
+                        int(value[:value.find(",")]),
+                        int(value[value.find(",") + 1:]))
             elif key == "exit":
-                self.exit = {
-                        "x": int(value[:value.find(",")]),
-                        "y": int(value[value.find(",") + 1:])
-                        }
+                self.exit = (
+                        int(value[:value.find(",")]),
+                        int(value[value.find(",") + 1:]))
             elif key == "output_file":
                 self.output_file = value
             elif key == "perfect":
@@ -90,16 +88,16 @@ class MazeConfig:
             return False
         valid = True
         if (
-                not 0 <= self.entry["x"] < self.width or
-                not 0 <= self.entry["y"] < self.height):
+                not 0 <= self.entry[0] < self.width or
+                not 0 <= self.entry[1] < self.height):
             print("Erro de Configuração - Entrada impossível")
             valid = False
         if (not self.width > 8 or not self.height > 6):
             print("Erro de Configuração - Maze menor que mínimo")
             valid = False
         if (
-                not 0 <= self.exit["x"] < self.width or
-                not 0 <= self.exit["y"] < self.height):
+                not 0 <= self.exit[0] < self.width or
+                not 0 <= self.exit[1] < self.height):
             print("Erro de Configuração - Saída impossível")
             valid = False
         if self.entry == self.exit:

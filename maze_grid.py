@@ -35,19 +35,15 @@ def insert_ft_entry_exit(
     if (
             not isinstance(config.width, int) or
             not isinstance(config.height, int) or
-            not isinstance(config.entry, dict) or
-            not isinstance(config.entry["x"], int) or
-            not isinstance(config.entry["y"], int) or
-            not isinstance(config.exit, dict) or
-            not isinstance(config.exit["x"], int) or
-            not isinstance(config.exit["y"], int)):
+            not isinstance(config.entry, tuple) or
+            not isinstance(config.exit, tuple)):
         return False
     between_ft = (config.width // 2)
     center_ft = (config.height // 2)
     draw_four(maze, center_ft, between_ft)
     draw_two(maze, center_ft, between_ft)
-    if (maze[config.entry["y"]][config.entry["x"]] != 0 or
-            maze[config.exit["y"]][config.exit["x"]] != 0):
+    if (maze[config.entry[1]][config.entry[0]] != 0 or
+            maze[config.exit[1]][config.exit[0]] != 0):
         return False
     return True
 
