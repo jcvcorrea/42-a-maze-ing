@@ -24,9 +24,8 @@ class Color():
 colors: dict[str, Color | str] = {
         "foreground": Color.ORANGE,
         "background": Color.WINE_BG,
-        "snake_body": Color.DARK_GREEN,
-        "snake_head": Color.BLUE,
-        "exit_point": Color.PURPLE,
+        "snake_body": Color.GREEN,
+        "snake_head": Color.RED,
         "hexa_chars": Color.ORANGE,
         }
 
@@ -93,16 +92,11 @@ def draw_middle(row: list[int]) -> None:
         num = cell
 
         if num == 16:
-            print(f"{colors["snake_body"]} ┃ {colors["foreground"]}", end="")
+            print(f"{colors["snake_body"]} ▣ {colors["foreground"]}", end="")
             continue
 
         if num == 17:
-            print(f"{colors["snake_head"]} █ {colors["foreground"]}", end="")
-            continue
-
-        if num < 0 or num > 0b1111:
-            print(f"{colors["exit_point"]}{num:03d}"
-                  f"{colors["foreground"]}", end="")
+            print(f"{colors["snake_head"]} ▣ {colors["foreground"]}", end="")
             continue
 
         if check_left(num):

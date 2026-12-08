@@ -84,11 +84,12 @@ def apply_perfect(
     while snake_body[-1] != (config.exit[0], config.exit[1]):
         maze_move(config, snake_body, grid)
         i += 1
-    # if (i % 5) == 0:
-    # time.sleep(0.05)
-    # os.system("clear")
-    # draw_maze(grid, snake_body)
-    # print(f"Counter: {i}\n")
+        if config.animation is True:
+            if (i % 5) == 0:
+                time.sleep(0.05)
+                os.system("clear")
+                draw_maze(grid, snake_body)
+                print(f"Counter: {i}\n")
     os.system("clear")
     build_path_walls(grid, snake_body)
     draw_maze(grid)
@@ -114,9 +115,10 @@ def complete_maze_branchs(
         while (x, y) not in connected:
             maze_move(config, branch_path, grid)
             x, y = branch_path[-1]
-            # time.sleep(0.05)
-            # os.system("clear")
-            # draw_maze(grid, branch_path)
+            if config.animation is True:
+                time.sleep(0.05)
+                os.system("clear")
+                draw_maze(grid, branch_path)
         build_path_walls(grid, branch_path)
         connected.update(branch_path)
         unconnected = []
@@ -124,7 +126,3 @@ def complete_maze_branchs(
             for x, cell in enumerate(row):
                 if grid[y][x] == 0 and (x, y) not in connected:
                     unconnected.append((x, y))
-        # os.system("clear")
-        # draw_maze(grid)
-        # time.sleep(1)
-    draw_maze(grid)

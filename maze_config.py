@@ -11,6 +11,7 @@ class MazeConfig:
         self.output_file: str | None = None
         self.perfect: bool | None = None
         self.seed: int | None = None
+        self.animation: bool | None = None
 
     def parse(self, lines: list[str]) -> bool:
         for line in lines:
@@ -53,6 +54,11 @@ class MazeConfig:
                     self.perfect = bool(0)
             elif key == "seed":
                 self.seed = int(value)
+            elif key == "animation":
+                if value == "true":
+                    self.animation = True
+                elif value == "false":
+                    self.animation = False
         except ValueError as e:
             print(e)
 
