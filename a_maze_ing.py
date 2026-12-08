@@ -1,6 +1,9 @@
 from maze_config import MazeConfig
 from maze_grid import maze_generator
 from maze_perfect import apply_perfect
+from maze_imperfect import apply_imperfect
+from maze_graphics import draw_maze
+
 
 import sys
 
@@ -29,8 +32,12 @@ def main() -> None:
     if len(grid) == 0:
         return
 
-    apply_perfect(grid, config)
-
+    snakebody = apply_perfect(grid, config)
+    if config.perfect == False:
+        apply_imperfect(grid)
+        # snake_body = Resolve o labirinto
+    draw_maze(grid)
+    
     menu(grid, config)
 
 

@@ -58,9 +58,15 @@ def apply_imperfect(grid: list[list[int]]) -> None:
     print("Dead ends before:", len(dead_ends))
     for position in dead_ends:
         x, y = position
+        if grid[y][x].bit_count() != 3:
+            continue
         options = get_openable_walls(grid, position)
         if len(options) > 0:
             direction = random.choice(options)
             open_wall(grid, position, direction)
     print("Dead ends after:", len(get_dead_ends(grid)))
-        
+
+
+# def has_open_area(grid: list[list[int]]) -> bool:
+
+
