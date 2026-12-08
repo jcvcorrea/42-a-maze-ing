@@ -91,7 +91,11 @@ def apply_perfect(grid: list[list[int]], config: MazeConfig) -> None:
     build_path_walls(grid, snake_body)
     draw_maze(grid)
     complete_maze_branchs(grid, snake_body, config)
+    if config.perfect == False:
+        apply_imperfect(grid)
     print(f"\nCounter: {i}\n")
+    draw_maze(grid)
+
 
 
 def complete_maze_branchs(
@@ -126,6 +130,3 @@ def complete_maze_branchs(
         # os.system("clear")
         # draw_maze(grid)
         # time.sleep(1)
-    draw_maze(grid)
-    if config.perfect == False:
-        apply_imperfect(grid)

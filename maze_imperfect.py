@@ -55,10 +55,12 @@ def open_wall(
 
 def apply_imperfect(grid: list[list[int]]) -> None:
     dead_ends = get_dead_ends(grid)
+    print("Dead ends before:", len(dead_ends))
     for position in dead_ends:
+        x, y = position
         options = get_openable_walls(grid, position)
         if len(options) > 0:
             direction = random.choice(options)
             open_wall(grid, position, direction)
-        
+    print("Dead ends after:", len(get_dead_ends(grid)))
         
