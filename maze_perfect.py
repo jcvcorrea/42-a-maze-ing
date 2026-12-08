@@ -72,7 +72,9 @@ def build_path_walls(
             grid[y][x] &= ~open_mask
 
 
-def apply_perfect(grid: list[list[int]], config: MazeConfig) -> list[tuple[int, int]]:
+def apply_perfect(
+        grid: list[list[int]],
+        config: MazeConfig) -> list[tuple[int, int]]:
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):

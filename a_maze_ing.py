@@ -32,13 +32,17 @@ def main() -> None:
     if len(grid) == 0:
         return
 
-    snakebody = apply_perfect(grid, config)
-    if config.perfect == False:
+    snake_body = apply_perfect(grid, config)
+    if len(snake_body) == 0:
+        return
+    if config.perfect is False:
         apply_imperfect(grid)
         # snake_body = Resolve o labirinto
     draw_maze(grid)
-    
+
     menu(grid, config)
+
+    write_output(grid, config, snake_body)
 
 
 def menu(grid: list[list[int]], config: MazeConfig) -> None:
@@ -70,6 +74,49 @@ def print_menu() -> None:
     print("2. Show / Hide the shortest path")
     print("3. Rotate the wall colors")
     print("4. Quit")
+
+
+def write_output(
+        grid: list[list[int]],
+        config: MazeConfig,
+        snake_body: list[tuple[int, int]]) -> None:
+    print(f"Salvando maze em {config.output_file}...")
+    DIRECTIONS: dict[tuple[int, int], str] = {
+            (0, -1): "S",
+            (1, 0): "L",
+            (0, 1): "N",
+            (-1, 0): "R"
+        }
+
+    if (
+            not isinstance(config.output_file, str) or
+            not isinstance(config.entry, tuple) or
+            not isinstance(config.exit, tuple)):
+        return
+    try:
+        with open(config.output_file, "w", encoding="utf-8") as file:
+            for y, row in enumerate(grid):
+                for x, cell in enumerate(row):
+                    file.write(f"{cell:x}")
+                file.write("\n")
+            file.write("\n")
+            file.write(f"{config.entry[0]},{config.entry[1]} # entry (x, y)\n")
+            file.write(f"{config.exit[0]},{config.exit[1]} # exit (x, y)\n")
+            for i in range(0, len(snake_body) - 1):
+                dx = snake_body[i][0] - snake_body[i + 1][0]
+                dy = snake_body[i][1] - snake_body[i + 1][1]
+                file.write(f"{DIRECTIONS[(dx, dy)]}")
+            file.write("\n")
+    except FileNotFoundError:
+        print("Error: The parent directory does not exist.")
+    except PermissionError:
+        print("Error: You do not have permission to write to"
+              "this file or folder.")
+    except IsADirectoryError:
+        print("Error: The target path is a folder, not a file.")
+    except OSError as e:
+        # Catches disk full, invalid characters in filename, I/O errors, etc.
+        print(f"File system error occurred: {e}")
 
 
 if __name__ == "__main__":

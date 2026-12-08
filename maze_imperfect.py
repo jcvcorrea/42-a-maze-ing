@@ -39,6 +39,7 @@ def get_openable_walls(
             openable_walls.append((dx, dy))
     return openable_walls
 
+
 def open_wall(
     grid: list[list[int]],
     position: tuple[int, int],
@@ -68,5 +69,3 @@ def apply_imperfect(grid: list[list[int]]) -> None:
 
 
 # def has_open_area(grid: list[list[int]]) -> bool:
-
-
