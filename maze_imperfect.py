@@ -65,7 +65,38 @@ def apply_imperfect(grid: list[list[int]]) -> None:
         if len(options) > 0:
             direction = random.choice(options)
             open_wall(grid, position, direction)
+            if has_open_area(grid):
+                close_wall(grid, position, direction)
     print("Dead ends after:", len(get_dead_ends(grid)))
 
 
-# def has_open_area(grid: list[list[int]]) -> bool:
+def has_open_area(grid: list[list[int]]) -> bool:
+    height = len(grid)
+    width = len(grid[0])
+    for y in range(height - 2):
+        for x in range(width - 2):
+            closed_walls = 0
+            for ny in range(y, y + 3):
+                for nx in range(x, x + 2):
+                    if grid[ny][nx] & 2:
+                        closed_walls += 1
+            for ny in range(y, y + 2):
+                for nx in range(x, x + 3):
+                    if grid[ny][nx] & 4:
+                        closed_walls += 1
+            if closed_walls == 0:
+                return True
+    return False
+
+def close_wall(
+    grid: list[list[int]],
+    position: tuple[int, int],
+    direction: tuple[int, int]
+) -> None:
+    x, y = position
+    dx, dy = direction
+    bit = DIRECTIONS[(dx, dy)]
+    opposite = DIRECTIONS[(-dx, -dy)]
+    nx, ny = x + dx, y + dy
+    grid[y][x] |= bit
+    grid[ny][nx] |= opposite

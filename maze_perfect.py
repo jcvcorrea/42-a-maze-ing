@@ -94,7 +94,6 @@ def apply_perfect(
     draw_maze(grid)
     complete_maze_branchs(grid, snake_body, config)
     print(f"\nCounter: {i}\n")
-    draw_maze(grid)
     return snake_body
 
 
@@ -104,8 +103,6 @@ def complete_maze_branchs(
         config: MazeConfig) -> None:
     unconnected: list[tuple[int, int]] = []
     connected: set[tuple[int, int]] = set(snake_body)
-    print(connected)
-    time.sleep(1)
     for y, row in enumerate(grid):
         for x, cell in enumerate(row):
             if grid[y][x] == 0:
