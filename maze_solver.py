@@ -1,4 +1,5 @@
 from maze_imperfect import DIRECTIONS
+from collections import deque
 
 
 def get_walkable_neighbors(
@@ -22,3 +23,21 @@ def get_walkable_neighbors(
         ):
             neighbors.append((nx, ny))
     return neighbors
+
+def solve_maze(
+        grid: list[list[int]],
+        entry: tuple[int, int],
+        exit: tuple[int, int],
+) -> list[tuple[int, int]]:
+    queue: deque[tuple[int, int]] = deque([entry])
+    visited: set[tuple[int, int]] = {entry}
+    predecessor: dict[tuple[int, int]], tuple[int, int]= {}
+    while queue: # equivalente a len(queue) > 0
+        current = queue.popleft()
+        neighbors = get_walkable_neighbors(grid, current)
+        for neighbor in neighbors:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+                predecessor()
+
