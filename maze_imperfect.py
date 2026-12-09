@@ -88,6 +88,7 @@ def has_open_area(grid: list[list[int]]) -> bool:
                 return True
     return False
 
+
 def close_wall(
     grid: list[list[int]],
     position: tuple[int, int],
