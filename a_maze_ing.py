@@ -38,7 +38,7 @@ def main() -> None:
     if config.perfect is False:
         apply_imperfect(grid)
         # snake_body = Resolve o labirinto
-        draw_maze(grid)
+    draw_maze(grid)
 
     menu(grid, config)
 
@@ -57,6 +57,7 @@ def menu(grid: list[list[int]], config: MazeConfig) -> None:
                 if len(grid) == 0:
                     break
                 apply_perfect(grid, config)
+                draw_maze(grid)
                 print_menu()
             case "2":
                 print("Toggling path")
