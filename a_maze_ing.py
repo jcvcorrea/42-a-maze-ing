@@ -3,6 +3,7 @@ from maze_grid import maze_generator
 from maze_perfect import apply_perfect
 from maze_imperfect import apply_imperfect
 from maze_graphics import draw_maze
+from maze_solver import solve_maze
 
 
 import sys
@@ -33,12 +34,19 @@ def main() -> None:
         return
 
     snake_body = apply_perfect(grid, config)
+    draw_maze(grid)
+    draw_maze(grid, snake_body)
     if len(snake_body) == 0:
         return
     if config.perfect is False:
         apply_imperfect(grid)
-        # snake_body = Resolve o labirinto
+        if (
+                not isinstance(config.entry, tuple) or
+                not isinstance(config.exit, tuple)):
+            return
+        snake_body = solve_maze(grid, config.entry, config.exit)
     draw_maze(grid)
+    draw_maze(grid, snake_body)
 
     menu(grid, config)
 
