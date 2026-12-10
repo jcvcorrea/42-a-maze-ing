@@ -54,7 +54,7 @@ def check_left(cell: int) -> bool:
 
 
 def draw_top(row: list[int]) -> None:
-    print(f"{colors["background"]}{colors["foreground"]}⢰", end="")
+    print(f"{colors['background']}{colors['foreground']}⢰", end="")
     for cell in row:
         num = cell
 
@@ -87,16 +87,16 @@ def draw_top(row: list[int]) -> None:
 
 
 def draw_middle(row: list[int]) -> None:
-    print(f"{colors["background"]}{colors["foreground"]}⢸", end="")
+    print(f"{colors['background']}{colors['foreground']}⢸", end="")
     for cell in row:
         num = cell
 
         if num == 16:
-            print(f"{colors["snake_body"]} ▣ {colors["foreground"]}", end="")
+            print(f"{colors['snake_body']} ▣ {colors['foreground']}", end="")
             continue
 
         if num == 17:
-            print(f"{colors["snake_head"]} ▣ {colors["foreground"]}", end="")
+            print(f"{colors['snake_head']} ▣ {colors['foreground']}", end="")
             continue
 
         if check_left(num):
@@ -105,7 +105,7 @@ def draw_middle(row: list[int]) -> None:
             print(" ", end="")
 
         if num == 15:
-            print(f"{colors["hexa_chars"]}▣{colors["foreground"]}", end="")
+            print(f"{colors['hexa_chars']}▣{colors['foreground']}", end="")
         else:
             print(" ", end="")
 
@@ -119,7 +119,7 @@ def draw_middle(row: list[int]) -> None:
 def draw_bottom(
         current_row: list[int],
         next_row: list[int]) -> None:
-    print(f"{colors["background"]}{colors["foreground"]}⢸", end="")
+    print(f"{colors['background']}{colors['foreground']}⢸", end="")
     for index, cell in enumerate(current_row):
         num = cell
 
@@ -255,7 +255,7 @@ def draw_bottom(
 
 
 def draw_last_bottom(row: list[int]) -> None:
-    print(f"{colors["background"]}{colors["foreground"]}⠸", end="")
+    print(f"{colors['background']}{colors['foreground']}⠸", end="")
     for cell in row:
         num = cell
 
