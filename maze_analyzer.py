@@ -76,7 +76,7 @@ _STEP: Dict[Direction, Cell] = {
 ALL_WALLS = Direction.NORTH | Direction.EAST | Direction.SOUTH | Direction.WEST
 
 DEFAULT_MIN_LOOPS = 2
-DEFAULT_MAX_DEAD_ENDS = 2
+DEFAULT_MAX_DEAD_ENDS = 3
 EXIT_OK = 0
 EXIT_MALFORMED = 2
 

@@ -65,7 +65,15 @@ def menu(grid: list[list[int]], config: MazeConfig) -> None:
                 if len(grid) == 0:
                     break
                 apply_perfect(grid, config)
-                draw_maze(grid)
+                if config.perfect is False:
+                    apply_imperfect(grid)
+                if (
+                        not isinstance(config.entry, tuple) or
+                        not isinstance(config.exit, tuple)):
+                    return
+                snake_body = solve_maze(grid, config.entry, config.exit)
+                # draw_maze(grid)
+                draw_maze(grid, snake_body)
                 print_menu()
             case "2":
                 print("Toggling path")
@@ -109,8 +117,8 @@ def write_output(
                     file.write(f"{cell:x}")
                 file.write("\n")
             file.write("\n")
-            file.write(f"{config.entry[0]},{config.entry[1]} # entry (x, y)\n")
-            file.write(f"{config.exit[0]},{config.exit[1]} # exit (x, y)\n")
+            file.write(f"{config.entry[0]},{config.entry[1]}\n")
+            file.write(f"{config.exit[0]},{config.exit[1]}\n")
             for i in range(0, len(snake_body) - 1):
                 dx = snake_body[i][0] - snake_body[i + 1][0]
                 dy = snake_body[i][1] - snake_body[i + 1][1]

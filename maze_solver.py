@@ -41,11 +41,9 @@ def solve_maze(
         neighbors = get_walkable_neighbors(grid, current)
         for neighbor in neighbors:
             if neighbor not in visited:
-                visited.add(neighbor)
                 queue.append(neighbor)
+                visited.add(neighbor)
                 predecessor[neighbor] = current
-    if exit not in visited:
-        return []
     current = exit
     new_snake_body.append(current)
     while current != entry:
