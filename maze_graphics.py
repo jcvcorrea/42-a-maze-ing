@@ -58,9 +58,6 @@ def draw_top(row: list[int]) -> None:
     for cell in row:
         num = cell
 
-        if num < 0 or num > 0b1111:
-            num = 0
-
         if check_left(num) and check_up(num):
             print("⡶", end="")
         elif check_left(num) and not check_up(num):
@@ -91,20 +88,17 @@ def draw_middle(row: list[int]) -> None:
     for cell in row:
         num = cell
 
-        if num == 16:
-            print(f"{colors['snake_body']} ▣ {colors['foreground']}", end="")
-            continue
-
-        if num == 17:
-            print(f"{colors['snake_head']} ▣ {colors['foreground']}", end="")
-            continue
 
         if check_left(num):
             print("⡇", end="")
         else:
             print(" ", end="")
 
-        if num == 15:
+        if num & (1 << 5):
+            print(f"{colors['snake_head']}▣{colors['foreground']}", end="")
+        elif num & (1 << 4):
+            print(f"{colors['snake_body']}▣{colors['foreground']}", end="")
+        elif num == 15:
             print(f"{colors['hexa_chars']}▣{colors['foreground']}", end="")
         else:
             print(" ", end="")
@@ -123,14 +117,8 @@ def draw_bottom(
     for index, cell in enumerate(current_row):
         num = cell
 
-        if num < 0 or num > 0b1111:
-            num = 0
-
         next_cell = next_row[index]
         next_num = next_cell
-
-        if next_num < 0 or next_num > 0b1111:
-            next_num = 0
 
         if (num & 0b1100) == 0b1100 and (next_num & 0b1001) == 0b1001:
             print("⡷", end="")
@@ -259,9 +247,6 @@ def draw_last_bottom(row: list[int]) -> None:
     for cell in row:
         num = cell
 
-        if num < 0 or num > 0b1111:
-            num = 0
-
         if check_left(num):
             print("⠷", end="")
         elif check_down(num):
@@ -290,9 +275,9 @@ def draw_maze(
     if len(snake_body) > 0:
         for coord in snake_body:
             if coord == snake_body[-1]:
-                grid_copy[coord[1]][coord[0]] = 17
+                grid_copy[coord[1]][coord[0]] = grid_copy[coord[1]][coord[0]] | 0b100000
             else:
-                grid_copy[coord[1]][coord[0]] = 16
+                grid_copy[coord[1]][coord[0]] = grid_copy[coord[1]][coord[0]] | 0b010000
 
     draw_top(grid_copy[0])
     for index, row in enumerate(grid_copy[:-1]):
