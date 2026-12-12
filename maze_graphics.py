@@ -1,6 +1,8 @@
 from copy import deepcopy
 from maze_colors import Theme, Color, get_colors
 
+import os
+
 
 class Direction():
     UP = 0b0001
@@ -25,8 +27,7 @@ def check_left(cell: int) -> bool:
     return (cell & Direction.LEFT) == Direction.LEFT
 
 
-# def draw_top(row: list[int]) -> None:
-def draw_top(row: list[int], colors: dict[str, Color]) -> None:
+def draw_top(row: list[int], colors: dict[str, str]) -> None:
     print(f"{colors['background']}{colors['wall_chars']}⢰", end="")
     for cell in row:
         num = cell
@@ -56,8 +57,7 @@ def draw_top(row: list[int], colors: dict[str, Color]) -> None:
     print("⡆" + Color.RESET)
 
 
-# def draw_middle(row: list[int]) -> None:
-def draw_middle(row: list[int], colors: dict[str, Color]) -> None:
+def draw_middle(row: list[int], colors: dict[str, str]) -> None:
     print(f"{colors['background']}{colors['wall_chars']}⢸", end="")
     for cell in row:
         num = cell
@@ -86,7 +86,7 @@ def draw_middle(row: list[int], colors: dict[str, Color]) -> None:
 def draw_bottom(
         current_row: list[int],
         next_row: list[int],
-        colors: dict[str, Color]) -> None:
+        colors: dict[str, str]) -> None:
     print(f"{colors['background']}{colors['wall_chars']}⢸", end="")
     for index, cell in enumerate(current_row):
         num = cell
@@ -216,7 +216,7 @@ def draw_bottom(
     print(f"⡇{Color.RESET}")
 
 
-def draw_last_bottom(row: list[int], colors: dict[str, Color]) -> None:
+def draw_last_bottom(row: list[int], colors: dict[str, str]) -> None:
     print(f"{colors['background']}{colors['wall_chars']}⠸", end="")
     for cell in row:
         num = cell
@@ -255,6 +255,7 @@ def draw_maze(
             else:
                 grid_copy[coord[1]][coord[0]] |= 0b010000
 
+    os.system("clear")
     draw_top(grid_copy[0], colors)
     for index, row in enumerate(grid_copy[:-1]):
         draw_middle(row, colors)

@@ -114,7 +114,9 @@ class Theme(Enum):
         "hexa_chars": Color.GRUVBOX_CREAM,
     },
 
+
 themes = list(Theme.__members__.keys())
+
 
 def get_theme(theme: str) -> Theme:
     theme = theme.upper()
@@ -123,22 +125,23 @@ def get_theme(theme: str) -> Theme:
     else:
         return Theme.DEFAULT
 
-def get_colors(theme: Theme) -> dict[str, Color]:
+
+def get_colors(theme: Theme) -> dict[str, str]:
     return theme.value[0]
+
 
 def themes_menu(config: MazeConfig) -> None:
     print("=== Themes ===")
     for i, theme in enumerate(themes):
         print(f"{i + 1}: {str(theme).capitalize()}")
-    index = -1
     while True:
-        index = input("Select a theme: ")
+        choice = input("Select a theme: ")
         try:
-            int(index)
+            int(choice)
         except ValueError:
             print("Invalid. Not a number.")
             continue
-        index = int(index) - 1
+        index = int(choice) - 1
         if index < 0 or index >= len(themes):
             print("Invalid choice.")
         else:

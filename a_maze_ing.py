@@ -8,7 +8,6 @@ from maze_colors import themes_menu
 
 
 import sys
-import os
 
 
 def main() -> None:
@@ -29,7 +28,6 @@ def main() -> None:
         return
     if not config.validate():
         return
-    # config.print_config()
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
@@ -40,15 +38,12 @@ def main() -> None:
         return
 
     snake_body = apply_perfect(grid, config)
-    # draw_maze(grid)
-    # draw_maze(grid, snake_body)
     if len(snake_body) == 0:
         return
     if config.perfect is False:
         apply_imperfect(grid)
         snake_body = solve_maze(grid, config.entry, config.exit)
-    # draw_maze(grid)
-    os.system("clear")
+
     draw_maze(grid, snake_body, config.theme)
 
     menu(grid, snake_body, config)
@@ -78,14 +73,12 @@ def menu(
                 if config.perfect is False:
                     apply_imperfect(grid)
                 snake_body = solve_maze(grid, config.entry, config.exit)
-                os.system("clear")
                 if path_shown is True:
                     draw_maze(grid, snake_body, config.theme)
                 else:
                     draw_maze(grid, [config.entry, config.exit], config.theme)
                 print_menu()
             case "2":
-                os.system("clear")
                 if path_shown is True:
                     draw_maze(grid, [config.entry, config.exit], config.theme)
                     path_shown = False
@@ -94,13 +87,11 @@ def menu(
                     path_shown = True
                 print_menu()
             case "3":
-                os.system("clear")
                 if path_shown is True:
                     draw_maze(grid, snake_body, config.theme)
                 else:
                     draw_maze(grid, [config.entry, config.exit], config.theme)
                 themes_menu(config)
-                os.system("clear")
                 if path_shown is True:
                     draw_maze(grid, snake_body, config.theme)
                 else:
@@ -167,5 +158,5 @@ def write_output(
 if __name__ == "__main__":
     try:
         main()
-    except KeyboardInterrupt as e:
+    except (KeyboardInterrupt, EOFError) as e:
         print(e)

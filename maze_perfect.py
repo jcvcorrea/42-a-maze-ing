@@ -3,7 +3,6 @@ from maze_graphics import draw_maze
 
 
 import random
-import os
 import time
 
 
@@ -86,14 +85,11 @@ def apply_perfect(
         i += 1
         if config.animation is True:
             time.sleep(0.05)
-            os.system("clear")
-            draw_maze(grid, snake_body, config.theme)
-            # print(f"Counter: {i}\n")
-    os.system("clear")
+            snake_copy = snake_body.copy()
+            snake_copy.append(config.exit)
+            draw_maze(grid, snake_copy, config.theme)
     build_path_walls(grid, snake_body)
-    # draw_maze(grid, [], config.theme)
     complete_maze_branchs(grid, snake_body, config)
-    # print(f"\nCounter: {i}\n")
     return snake_body
 
 
@@ -116,7 +112,6 @@ def complete_maze_branchs(
             x, y = branch_path[-1]
             if config.animation is True:
                 time.sleep(0.05)
-                os.system("clear")
                 draw_maze(grid, branch_path, config.theme)
         build_path_walls(grid, branch_path)
         connected.update(branch_path)
