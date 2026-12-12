@@ -50,13 +50,21 @@ def main() -> None:
     os.system("clear")
     draw_maze(grid, snake_body)
 
-    menu(grid, config)
+    menu(grid, config, snake_body)
 
     write_output(grid, config, snake_body)
 
 
-def menu(grid: list[list[int]], config: MazeConfig) -> None:
-    path_shown: bool = True
+def menu(
+        grid: list[list[int]],
+        config: MazeConfig,
+        snake_body: list[tuple[int, int]]
+        ) -> None:
+    if (
+            not isinstance(config.entry, tuple) or
+            not isinstance(config.exit, tuple)):
+        return
+    path_shown = True
     choice = "0"
     print_menu()
     while True:
@@ -69,13 +77,12 @@ def menu(grid: list[list[int]], config: MazeConfig) -> None:
                 apply_perfect(grid, config)
                 if config.perfect is False:
                     apply_imperfect(grid)
-                if (
-                        not isinstance(config.entry, tuple) or
-                        not isinstance(config.exit, tuple)):
-                    return
                 snake_body = solve_maze(grid, config.entry, config.exit)
                 os.system("clear")
-                draw_maze(grid, snake_body)
+                if path_shown is True:
+                    draw_maze(grid, snake_body)
+                else:
+                    draw_maze(grid, [config.entry, config.exit])
                 print_menu()
             case "2":
                 os.system("clear")
