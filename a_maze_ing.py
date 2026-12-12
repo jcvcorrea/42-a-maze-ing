@@ -4,6 +4,7 @@ from maze_perfect import apply_perfect
 from maze_imperfect import apply_imperfect
 from maze_graphics import draw_maze
 from maze_solver import solve_maze
+from maze_colors import themes_menu
 
 
 import sys
@@ -29,37 +30,36 @@ def main() -> None:
     if not config.validate():
         return
     # config.print_config()
+    if (
+            not isinstance(config.entry, tuple) or
+            not isinstance(config.exit, tuple)):
+        return
 
     grid = maze_generator(config)
     if len(grid) == 0:
         return
 
     snake_body = apply_perfect(grid, config)
-    draw_maze(grid)
-    draw_maze(grid, snake_body)
+    # draw_maze(grid)
+    # draw_maze(grid, snake_body)
     if len(snake_body) == 0:
         return
     if config.perfect is False:
         apply_imperfect(grid)
-        if (
-                not isinstance(config.entry, tuple) or
-                not isinstance(config.exit, tuple)):
-            return
         snake_body = solve_maze(grid, config.entry, config.exit)
     # draw_maze(grid)
     os.system("clear")
-    draw_maze(grid, snake_body)
+    draw_maze(grid, snake_body, config.theme)
 
-    menu(grid, config, snake_body)
+    menu(grid, snake_body, config)
 
-    write_output(grid, config, snake_body)
+    write_output(grid, snake_body, config)
 
 
 def menu(
         grid: list[list[int]],
-        config: MazeConfig,
-        snake_body: list[tuple[int, int]]
-        ) -> None:
+        snake_body: list[tuple[int, int]],
+        config: MazeConfig) -> None:
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
@@ -80,21 +80,32 @@ def menu(
                 snake_body = solve_maze(grid, config.entry, config.exit)
                 os.system("clear")
                 if path_shown is True:
-                    draw_maze(grid, snake_body)
+                    draw_maze(grid, snake_body, config.theme)
                 else:
-                    draw_maze(grid, [config.entry, config.exit])
+                    draw_maze(grid, [config.entry, config.exit], config.theme)
                 print_menu()
             case "2":
                 os.system("clear")
                 if path_shown is True:
-                    draw_maze(grid, [config.entry, config.exit])
+                    draw_maze(grid, [config.entry, config.exit], config.theme)
                     path_shown = False
                 else:
-                    draw_maze(grid, snake_body)
+                    draw_maze(grid, snake_body, config.theme)
                     path_shown = True
                 print_menu()
             case "3":
-                print("Changing colors")
+                os.system("clear")
+                if path_shown is True:
+                    draw_maze(grid, snake_body, config.theme)
+                else:
+                    draw_maze(grid, [config.entry, config.exit], config.theme)
+                themes_menu(config)
+                os.system("clear")
+                if path_shown is True:
+                    draw_maze(grid, snake_body, config.theme)
+                else:
+                    draw_maze(grid, [config.entry, config.exit], config.theme)
+                print_menu()
             case "4":
                 break
             case _:
@@ -105,14 +116,15 @@ def print_menu() -> None:
     print("=== A-Maze-ing ===")
     print("1. Re-generate a new maze")
     print("2. Show / Hide the shortest path")
-    print("3. Rotate the wall colors")
+    print("3. Change theme")
     print("4. Quit")
 
 
 def write_output(
         grid: list[list[int]],
-        config: MazeConfig,
-        snake_body: list[tuple[int, int]]) -> None:
+        snake_body: list[tuple[int, int]],
+        config: MazeConfig) -> None:
+
     print(f"Salvando maze em {config.output_file}...")
     DIRECTIONS: dict[tuple[int, int], str] = {
             (0, -1): "S",

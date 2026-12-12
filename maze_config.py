@@ -1,5 +1,6 @@
 from random import seed
 from time import sleep
+from maze_colors import Theme, get_theme
 
 
 class MazeConfig:
@@ -12,6 +13,7 @@ class MazeConfig:
         self.perfect: bool | None = None
         self.seed: int | None = None
         self.animation: bool | None = None
+        self.theme: Theme = Theme.DEFAULT
 
     def parse(self, lines: list[str]) -> bool:
         for line in lines:
@@ -63,6 +65,8 @@ class MazeConfig:
                     raise ValueError("Valor de Animation inválido. "
                                      "Voltando para o default. "
                                      "Animation False.")
+            elif key == "theme":
+                self.theme = get_theme(value)
         except ValueError as e:
             print(e)
             sleep(1.2)

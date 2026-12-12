@@ -85,16 +85,15 @@ def apply_perfect(
         maze_move(config, snake_body, grid)
         i += 1
         if config.animation is True:
-            if (i % 5) == 0:
-                time.sleep(0.05)
-                os.system("clear")
-                draw_maze(grid, snake_body)
-                print(f"Counter: {i}\n")
+            time.sleep(0.05)
+            os.system("clear")
+            draw_maze(grid, snake_body, config.theme)
+            # print(f"Counter: {i}\n")
     os.system("clear")
     build_path_walls(grid, snake_body)
-    draw_maze(grid)
+    # draw_maze(grid, [], config.theme)
     complete_maze_branchs(grid, snake_body, config)
-    print(f"\nCounter: {i}\n")
+    # print(f"\nCounter: {i}\n")
     return snake_body
 
 
@@ -118,7 +117,7 @@ def complete_maze_branchs(
             if config.animation is True:
                 time.sleep(0.05)
                 os.system("clear")
-                draw_maze(grid, branch_path)
+                draw_maze(grid, branch_path, config.theme)
         build_path_walls(grid, branch_path)
         connected.update(branch_path)
         unconnected = []

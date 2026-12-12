@@ -1,33 +1,5 @@
 from copy import deepcopy
-
-
-class Color():
-    BACKGROUND = "\033[48;2;107;39;55m"
-
-    WINE = "\033[38;2;107;039;055m"
-    WINE_BG = "\033[48;2;107;039;055m"
-    RED = "\033[38;2;255;000;000m"
-    GREEN = "\033[38;2;000;255;000m"
-    LIGHT_GREEN = "\033[38;2;179;222;193m"
-    DARK_GREEN = "\033[38;2;068;156;062m"
-    BLUE = "\033[38;2;144;213;255m"
-    YELLOW = "\033[38;2;248;244;166m"
-    WHITE = "\033[38;2;255;255;255m"
-    ORANGE = "\033[38;2;224;142;045m"
-    ORANGE_BG = "\033[38;2;224;142;045m"
-    PURPLE = "\033[38;2;180;020;194m"
-
-    BOLD = "\033[1m"
-    RESET = "\033[0m"
-
-
-colors: dict[str, Color | str] = {
-        "foreground": Color.ORANGE,
-        "background": Color.WINE_BG,
-        "snake_body": Color.GREEN,
-        "snake_head": Color.RED,
-        "hexa_chars": Color.ORANGE,
-        }
+from maze_colors import Theme, Color, get_colors
 
 
 class Direction():
@@ -53,8 +25,9 @@ def check_left(cell: int) -> bool:
     return (cell & Direction.LEFT) == Direction.LEFT
 
 
-def draw_top(row: list[int]) -> None:
-    print(f"{colors['background']}{colors['foreground']}⢰", end="")
+# def draw_top(row: list[int]) -> None:
+def draw_top(row: list[int], colors: dict[str, Color]) -> None:
+    print(f"{colors['background']}{colors['wall_chars']}⢰", end="")
     for cell in row:
         num = cell
 
@@ -83,8 +56,9 @@ def draw_top(row: list[int]) -> None:
     print("⡆" + Color.RESET)
 
 
-def draw_middle(row: list[int]) -> None:
-    print(f"{colors['background']}{colors['foreground']}⢸", end="")
+# def draw_middle(row: list[int]) -> None:
+def draw_middle(row: list[int], colors: dict[str, Color]) -> None:
+    print(f"{colors['background']}{colors['wall_chars']}⢸", end="")
     for cell in row:
         num = cell
 
@@ -94,11 +68,11 @@ def draw_middle(row: list[int]) -> None:
             print(" ", end="")
 
         if num & (1 << 5):
-            print(f"{colors['snake_head']}▣{colors['foreground']}", end="")
+            print(f"{colors['snake_head']}▣{colors['wall_chars']}", end="")
         elif num & (1 << 4):
-            print(f"{colors['snake_body']}▣{colors['foreground']}", end="")
+            print(f"{colors['snake_body']}▣{colors['wall_chars']}", end="")
         elif num == 15:
-            print(f"{colors['hexa_chars']}▣{colors['foreground']}", end="")
+            print(f"{colors['hexa_chars']}▣{colors['wall_chars']}", end="")
         else:
             print(" ", end="")
 
@@ -111,8 +85,9 @@ def draw_middle(row: list[int]) -> None:
 
 def draw_bottom(
         current_row: list[int],
-        next_row: list[int]) -> None:
-    print(f"{colors['background']}{colors['foreground']}⢸", end="")
+        next_row: list[int],
+        colors: dict[str, Color]) -> None:
+    print(f"{colors['background']}{colors['wall_chars']}⢸", end="")
     for index, cell in enumerate(current_row):
         num = cell
 
@@ -241,8 +216,8 @@ def draw_bottom(
     print(f"⡇{Color.RESET}")
 
 
-def draw_last_bottom(row: list[int]) -> None:
-    print(f"{colors['background']}{colors['foreground']}⠸", end="")
+def draw_last_bottom(row: list[int], colors: dict[str, Color]) -> None:
+    print(f"{colors['background']}{colors['wall_chars']}⠸", end="")
     for cell in row:
         num = cell
 
@@ -269,20 +244,21 @@ def draw_last_bottom(row: list[int]) -> None:
 
 def draw_maze(
         grid: list[list[int]],
-        snake_body: list[tuple[int, int]] = []) -> None:
+        snake_body: list[tuple[int, int]] = [],
+        theme: Theme = Theme.DEFAULT) -> None:
+    colors = get_colors(theme)
     grid_copy = deepcopy(grid)
     if len(snake_body) > 0:
         for coord in snake_body:
-            actual_cell = grid_copy[coord[1]][coord[0]]
             if coord == snake_body[-1]:
-                grid_copy[coord[1]][coord[0]] = actual_cell | 0b100000
+                grid_copy[coord[1]][coord[0]] |= 0b100000
             else:
-                grid_copy[coord[1]][coord[0]] = actual_cell | 0b010000
+                grid_copy[coord[1]][coord[0]] |= 0b010000
 
-    draw_top(grid_copy[0])
+    draw_top(grid_copy[0], colors)
     for index, row in enumerate(grid_copy[:-1]):
-        draw_middle(row)
-        draw_bottom(row, grid_copy[index+1])
-    draw_middle(grid_copy[len(grid_copy) - 1])
-    draw_last_bottom(grid_copy[len(grid_copy) - 1])
+        draw_middle(row, colors)
+        draw_bottom(row, grid_copy[index+1], colors)
+    draw_middle(grid_copy[len(grid_copy) - 1], colors)
+    draw_last_bottom(grid_copy[len(grid_copy) - 1], colors)
     print(Color.RESET)

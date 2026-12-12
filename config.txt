@@ -4,5 +4,8 @@ ENTRY=0,0
 EXIT=19,14
 OUTPUT_FILE=maze.txt
 PERFECT=False
-#SEED=0
-ANIMATION=True
+# SEED=0
+# ANIMATION=True
+
+# Theme options: default, kanagawa, tokyo_night, synthwave, dracula, everforest, gruvbox
+THEME=gruvbox

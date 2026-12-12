@@ -56,7 +56,7 @@ def open_wall(
 
 def apply_imperfect(grid: list[list[int]]) -> None:
     dead_ends = get_dead_ends(grid)
-    print("Dead ends before:", len(dead_ends))
+    # print("Dead ends before:", len(dead_ends))
     for position in dead_ends:
         x, y = position
         if grid[y][x].bit_count() != 3:
@@ -67,7 +67,7 @@ def apply_imperfect(grid: list[list[int]]) -> None:
             open_wall(grid, position, direction)
             if has_open_area(grid):
                 close_wall(grid, position, direction)
-    print("Dead ends after:", len(get_dead_ends(grid)))
+    # print("Dead ends after:", len(get_dead_ends(grid)))
 
 
 def has_open_area(grid: list[list[int]]) -> bool:
