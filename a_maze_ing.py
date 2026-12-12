@@ -7,6 +7,7 @@ from maze_solver import solve_maze
 
 
 import sys
+import os
 
 
 def main() -> None:
@@ -45,7 +46,8 @@ def main() -> None:
                 not isinstance(config.exit, tuple)):
             return
         snake_body = solve_maze(grid, config.entry, config.exit)
-    draw_maze(grid)
+    # draw_maze(grid)
+    os.system("clear")
     draw_maze(grid, snake_body)
 
     menu(grid, config)
@@ -54,13 +56,13 @@ def main() -> None:
 
 
 def menu(grid: list[list[int]], config: MazeConfig) -> None:
+    path_shown: bool = True
     choice = "0"
     print_menu()
     while True:
         choice = input("Select an option: ")
         match choice:
             case "1":
-                print("Regenerating...")
                 grid = maze_generator(config)
                 if len(grid) == 0:
                     break
@@ -72,11 +74,18 @@ def menu(grid: list[list[int]], config: MazeConfig) -> None:
                         not isinstance(config.exit, tuple)):
                     return
                 snake_body = solve_maze(grid, config.entry, config.exit)
-                # draw_maze(grid)
+                os.system("clear")
                 draw_maze(grid, snake_body)
                 print_menu()
             case "2":
-                print("Toggling path")
+                os.system("clear")
+                if path_shown is True:
+                    draw_maze(grid, [config.entry, config.exit])
+                    path_shown = False
+                else:
+                    draw_maze(grid, snake_body)
+                    path_shown = True
+                print_menu()
             case "3":
                 print("Changing colors")
             case "4":
