@@ -88,7 +88,6 @@ def draw_middle(row: list[int]) -> None:
     for cell in row:
         num = cell
 
-
         if check_left(num):
             print("⡇", end="")
         else:
@@ -274,10 +273,11 @@ def draw_maze(
     grid_copy = deepcopy(grid)
     if len(snake_body) > 0:
         for coord in snake_body:
+            actual_cell = grid_copy[coord[1]][coord[0]]
             if coord == snake_body[-1]:
-                grid_copy[coord[1]][coord[0]] = grid_copy[coord[1]][coord[0]] | 0b100000
+                grid_copy[coord[1]][coord[0]] = actual_cell | 0b100000
             else:
-                grid_copy[coord[1]][coord[0]] = grid_copy[coord[1]][coord[0]] | 0b010000
+                grid_copy[coord[1]][coord[0]] = actual_cell | 0b010000
 
     draw_top(grid_copy[0])
     for index, row in enumerate(grid_copy[:-1]):

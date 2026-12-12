@@ -1,5 +1,5 @@
-import random
-import time
+from random import seed
+from time import sleep
 
 
 class MazeConfig:
@@ -59,8 +59,13 @@ class MazeConfig:
                     self.animation = True
                 elif value == "false":
                     self.animation = False
+                else:
+                    raise ValueError("Valor de Animation inválido. "
+                                     "Voltando para o default. "
+                                     "Animation False.")
         except ValueError as e:
             print(e)
+            sleep(1.2)
 
     def all_valid(self) -> bool:
         valid = True
@@ -114,10 +119,7 @@ class MazeConfig:
             valid = False
 
         if self.seed is not None:
-            print("foi Seedado")
-            time.sleep(2)
-            random.seed(self.seed)
-
+            seed(self.seed)
         return valid
 
     def print_config(self) -> None:
