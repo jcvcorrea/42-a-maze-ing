@@ -4,56 +4,41 @@
 
 ## Description
 
-A-Maze-ing is a Python project developed as part of the 42 Common Core curriculum.
+A-Maze-ing is a maze generator and solver developed in Python. It generates perfect and non-perfect mazes, calculates the shortest path and provides an interactive terminal visualization.
 
-The goal is to create a maze generator capable of producing valid mazes from a configuration file, finding a path between the entrance and exit, and displaying the result visually.
-
-### Project Requirements
-
-The completed program must support:
-
-- Random maze generation with reproducibility through a seed.
-- Perfect mazes with a unique path and non-perfect mazes with multiple routes.
-- Connected corridors and consistent walls.
-- A visible "42" pattern made of fully closed cells, when dimensions allow.
-- Shortest-path calculation between entrance and exit.
-- Hexadecimal representation of maze walls.
-- Interactive visualization using MiniLibX.
-- A reusable maze-generation module.
+The project explores graph theory, random walks, bitwise operations and modular programming.
 
 ## Instructions
 
-### Requirements
+### Installation and execution
 
-- Python 3.10 or later
-- Project dependencies specified in the repository
-- Make
-- flake8 and mypy for code validation
+Requirements: Python 3.10+, Make and pip.
 
-### Running the project
+```bash
+make install
+make run
+```
 
-The program accepts a configuration file as its argument.
+Alternatively:
 
-`python3 a_maze_ing.py config.txt`
+```bash
+python3 a_maze_ing.py config.txt
+```
 
-Alternatively, use the Makefile:
+### Makefile
 
-`make run`
+| Command | Description |
+|---|---|
+| `make install` | Install dependencies |
+| `make run` | Run the program |
+| `make debug` | Run with pdb |
+| `make lint` | Run flake8 and mypy |
+| `make lint-strict` | Run strict linting |
+| `make clean` | Remove cache files |
 
-### Development commands
+## Configuration
 
-- `make install` — Install project dependencies.
-- `make run` — Execute the program.
-- `make debug` — Run the program in debug mode.
-- `make lint` — Check code style and typing.
-- `make lint-strict` — Run stricter checks.
-- `make clean` — Remove temporary files.
-
-## Configuration File
-
-The configuration uses one `KEY=VALUE` pair per line.
-
-Example:
+The configuration file uses the `KEY=VALUE` format. Lines starting with `#` are ignored.
 
 ```ini
 WIDTH=20
@@ -62,109 +47,155 @@ ENTRY=0,0
 EXIT=19,14
 OUTPUT_FILE=maze.txt
 PERFECT=False
+SEED=0
+ANIMATION=False
+THEME=gruvbox
 ```
 
-### Parameters
+| Key | Description | Required |
+|---|---|---|
+| `WIDTH` | Maze width in cells | Yes |
+| `HEIGHT` | Maze height in cells | Yes |
+| `ENTRY` | Entrance coordinates (x, y) | Yes |
+| `EXIT` | Exit coordinates (x, y) | Yes |
+| `OUTPUT_FILE` | Output filename | Yes |
+| `PERFECT` | Enable perfect maze generation | Yes |
+| `SEED` | Integer seed for reproducibility | No |
+| `ANIMATION` | Enable generation animation | No |
+| `THEME` | Color theme | No |
 
-| Parameter | Description |
-|---|---|
-| `WIDTH` | Maze width in cells |
-| `HEIGHT` | Maze height in cells |
-| `ENTRY` | Entrance coordinates (x,y) |
-| `EXIT` | Exit coordinates (x,y) |
-| `OUTPUT_FILE` | Generated maze output filename |
-| `PERFECT` | Enables or disables perfect-maze generation |
-
-All six parameters are mandatory. Lines beginning with `#` are treated as comments.
+Coordinates start at zero. The x-axis represents columns and the y-axis represents rows.
 
 ## Maze Representation
 
-Each cell uses four bits to represent its walls:
+Each cell is represented by an integer containing four wall bits:
 
-| Bit | Direction | Value |
-|---|---|---|
-| 0 | North | 1 |
-| 1 | East | 2 |
-| 2 | South | 4 |
-| 3 | West | 8 |
+| Direction | Value |
+|---|---|
+| North | 1 |
+| East | 2 |
+| South | 4 |
+| West | 8 |
 
-A value of `1` indicates a closed wall; `0` indicates an open wall.
+A set bit represents a closed wall. A cleared bit represents an open passage.
 
-For example, hexadecimal `F` represents a cell with all four walls closed.
+The "42" pattern is represented by fully closed cells with value `15` (`F` in hexadecimal).
 
-The final output file will contain the hexadecimal maze representation, entrance and exit coordinates, and a shortest valid path using the directions N, E, S and W.
+The output file contains the hexadecimal grid, an empty line, the entrance and exit coordinates, and the shortest path using N, E, S and W.
 
-## Maze Generation Algorithm
+## Algorithms
 
-**Status: Under development.**
+### Perfect maze
 
-The generation algorithm and its selection rationale will be documented here after implementation and validation.
+We chose Wilson's algorithm because it generates a connected maze without cycles using loop-erased random walks.
 
-The final implementation must preserve maze connectivity, prevent inconsistent shared walls, and respect the selected generation mode.
+The first walk connects the entrance to the exit. Additional walks connect the remaining cells to the existing maze until all accessible cells are connected.
+
+### Non-perfect maze
+
+Starting from a perfect maze, the algorithm identifies dead ends and randomly removes selected walls to create cycles.
+
+Connectivity, shared walls, external borders and the "42" pattern are preserved. Openings that create fully open 3x3 areas are reverted.
+
+This approach allows us to reuse the perfect maze generator.
+
+### Shortest path
+
+Breadth-First Search (BFS) was chosen because all movements have the same cost.
+
+Using a FIFO queue, a set of visited cells and a predecessor dictionary, BFS explores the maze in increasing order of distance and reconstructs the shortest path.
+
+## Visualization
+
+The maze is displayed in the terminal using Unicode Braille characters and ANSI colors.
+
+### Interactive menu
+
+1. Regenerate the maze.
+2. Show or hide the shortest path.
+3. Change the color theme.
+4. Quit.
+
+### Additional features
+
+- Optional generation animation.
+- Reproducible generation using a seed.
+- Seven color themes: `default`, `kanagawa`, `tokyo_night`, `synthwave`, `dracula`, `everforest` and `gruvbox`.
 
 ## Code Reusability
 
-The project will provide a reusable `MazeGenerator` class in a standalone Python module.
+The generation and solving algorithms are organized into independent modules:
 
-The reusable module must allow another project to generate mazes using custom parameters, access the generated structure, and retrieve a solution.
+- `maze_grid.py`: initial grid and "42" pattern.
+- `maze_perfect.py`: Wilson's algorithm.
+- `maze_imperfect.py`: cycle creation and dead-end reduction.
+- `maze_solver.py`: BFS solver.
+
+### MazeGenerator
+
+A standalone generator class is being finalized to allow other Python projects to generate and solve mazes without depending on the interactive interface.
+
+### Package installation and build
+
+The reusable module will be distributed as a `mazegen` package, installable through pip.
+
+The package and the source files required to rebuild it will be available in the repository.
+
+### Usage example
+
+A basic example of importing, instantiating and using the generator will be provided once the public interface is finalized.
+
+### Custom parameters
+
+The generator will support custom parameters, including maze dimensions, entrance, exit, generation mode and seed.
+
+### Accessing the maze and solution
+
+The public interface will provide access to the generated maze structure and its solution.
 
 ## Team and Project Management
 
-### Team Members
+### Responsibilities
 
-**jcorrea**
-- Configuration file parsing.
-- Input validation and error handling.
-- Initial maze grid implementation.
-- Documentation and integration.
+**jcorrea:** configuration, initial grid, maze generation algorithms, BFS and integration.
 
-**hequeiro**
-- Graphical interface using MiniLibX.
-- Maze visualization.
-- Visual interaction development.
+**hequeiro:** terminal visualization, animation, interactive menu, color themes, output and integration.
 
-Both members participate in project design, integration, testing, and technical decisions.
+Both members contributed to testing, debugging and technical decisions.
+
+### Planning and evolution
+
+We initially divided the project between maze generation and visualization.
+
+Development progressed from configuration and perfect maze generation to non-perfect mazes, shortest-path calculation, interactive features and packaging.
+
+### What worked well
+
+The modular structure, algorithm reuse and incremental development helped simplify implementation and integration.
+
+### What could be improved
+
+Automated testing, generation performance and separation between generation and visualization.
 
 ### Tools
 
-- Python
-- GitHub
-- Make
-- flake8
-- mypy
-- MiniLibX (graphical interface)
+Python, Git, GitHub, Make, flake8, mypy and pdb.
 
 ## License
 
-This project is distributed under the MIT License.
+This project is distributed under the MIT License, allowing reuse, modification and distribution.
 
-The MIT License was chosen because it is simple and permissive,
-allowing the maze generator to be reused, modified, and distributed
-in other projects.
-
-It also requires the original copyright and license notices to be
-preserved, ensuring recognition of the authors.
-
-See [LICENSE.md](LICENSE.md) for the full license text.
+See [LICENSE.md](LICENSE.md).
 
 ## Resources
 
-### References
-
 - [Python Documentation](https://docs.python.org/3/)
-- [Python typing documentation](https://docs.python.org/3/library/typing.html)
-- [Python exceptions documentation](https://docs.python.org/3/tutorial/errors.html)
-- [MiniLibX Python Documentation — Sara Freitas](https://sarafreitas-dev.github.io/MinilibX-42-Pyhton-Documentation/)
-- A-Maze-ing official subject, version 2.3
-
-Additional references for the selected maze-generation algorithm will be included when the algorithm is finalized.
+- [Wilson's Algorithm](https://en.wikipedia.org/wiki/Maze_generation_algorithm#Wilson's_algorithm)
+- [Breadth-First Search](https://en.wikipedia.org/wiki/Breadth-first_search)
+- [Python Collections](https://docs.python.org/3/library/collections.html)
+- [Python Packaging](https://packaging.python.org/)
+- A-Maze-ing subject v2.3.
 
 ### AI Usage
 
-AI was used as a learning and development support tool for:
-
-- Understanding Python concepts and control flow.
-- Reviewing configuration parsing and exception handling.
-- Discussing input validation and edge cases.
-
-The team remains responsible for understanding, implementing, testing, and validating the submitted code.
+AI was used as a learning aid for understanding algorithms, Python concepts and debugging.
