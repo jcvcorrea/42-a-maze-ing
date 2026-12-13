@@ -46,7 +46,7 @@ def main() -> None:
 
     draw_maze(grid, snake_body, config.theme)
 
-    menu(grid, snake_body, config)
+    grid, snake_body = menu(grid, snake_body, config)
 
     write_output(grid, snake_body, config)
 
@@ -54,11 +54,11 @@ def main() -> None:
 def menu(
         grid: list[list[int]],
         snake_body: list[tuple[int, int]],
-        config: MazeConfig) -> None:
+        config: MazeConfig) -> tuple[list[list[int]], list[tuple[int, int]]]:
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
-        return
+        return (grid, snake_body)
     path_shown = True
     choice = "0"
     print_menu()
@@ -101,6 +101,7 @@ def menu(
                 break
             case _:
                 print("Invalid")
+    return (grid, snake_body)
 
 
 def print_menu() -> None:
