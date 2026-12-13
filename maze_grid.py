@@ -60,7 +60,9 @@ def maze_generator(config: MazeConfig) -> list[list[int]]:
             row.append(0)
         maze.append(row)
 
-    if not insert_ft_entry_exit(maze, config):
+    if config.width < 9 or config.height < 7:
+        print("Erro: Dimensões insuficientes para gerar 42 no grid")
+    elif not insert_ft_entry_exit(maze, config):
         print("Erro: Entrada ou Saída coincide com 42")
         return []
 

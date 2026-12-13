@@ -107,8 +107,8 @@ class MazeConfig:
                 not 0 <= self.entry[1] < self.height):
             print("Erro de Configuração - Entrada impossível")
             valid = False
-        if (not self.width > 8 or not self.height > 6):
-            print("Erro de Configuração - Maze menor que mínimo")
+        if (not self.width >= 3 or not self.height >= 3):
+            print("Erro de Configuração - Maze menor que mínimo 3x3")
             valid = False
         if (
                 not 0 <= self.exit[0] < self.width or
