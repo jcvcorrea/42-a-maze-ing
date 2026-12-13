@@ -44,21 +44,21 @@ def main() -> None:
         apply_imperfect(grid)
         snake_body = solve_maze(grid, config.entry, config.exit)
 
+    write_output(grid, snake_body, config)
+
     draw_maze(grid, snake_body, config.theme)
 
-    grid, snake_body = menu(grid, snake_body, config)
-
-    write_output(grid, snake_body, config)
+    menu(grid, snake_body, config)
 
 
 def menu(
         grid: list[list[int]],
         snake_body: list[tuple[int, int]],
-        config: MazeConfig) -> tuple[list[list[int]], list[tuple[int, int]]]:
+        config: MazeConfig) -> None:
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
-        return (grid, snake_body)
+        return
     path_shown = True
     choice = "0"
     print_menu()
@@ -73,6 +73,7 @@ def menu(
                 if config.perfect is False:
                     apply_imperfect(grid)
                 snake_body = solve_maze(grid, config.entry, config.exit)
+                write_output(grid, snake_body, config)
                 if path_shown is True:
                     draw_maze(grid, snake_body, config.theme)
                 else:
@@ -101,7 +102,6 @@ def menu(
                 break
             case _:
                 print("Invalid")
-    return (grid, snake_body)
 
 
 def print_menu() -> None:
