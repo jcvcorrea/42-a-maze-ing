@@ -49,7 +49,7 @@ def main() -> None:
     draw_maze(grid, snake_body, config.theme)
 
     if len(grid[0]) < 9 or len(grid) < 7:
-        print("Erro: Dimensões insuficientes para gerar 42 no grid")
+        print("Erro: Dimensões insuficientes para ter 42 no grid")
 
     menu(grid, snake_body, config)
 
