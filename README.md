@@ -48,7 +48,6 @@ EXIT=19,14
 OUTPUT_FILE=maze.txt
 PERFECT=False
 SEED=0
-ANIMATION=False
 THEME=gruvbox
 ```
 
@@ -61,7 +60,6 @@ THEME=gruvbox
 | `OUTPUT_FILE` | Output filename | Yes |
 | `PERFECT` | Enable perfect maze generation | Yes |
 | `SEED` | Integer seed for reproducibility | No |
-| `ANIMATION` | Enable generation animation | No |
 | `THEME` | Color theme | No |
 
 Coordinates start at zero. The x-axis represents columns and the y-axis represents rows.
@@ -118,18 +116,58 @@ The maze is displayed in the terminal using Unicode Braille characters and ANSI 
 
 ### Additional features
 
-- Optional generation animation.
 - Reproducible generation using a seed.
 - Seven color themes: `default`, `kanagawa`, `tokyo_night`, `synthwave`, `dracula`, `everforest` and `gruvbox`.
 
 ## Code Reusability
 
-The generation and solving algorithms are organized into independent modules:
+The maze generation and solving algorithms are encapsulated in the `mazegen` package, independently of the interactive interface and configuration file.
 
-- `maze_grid.py`: initial grid and "42" pattern.
-- `maze_perfect.py`: Wilson's algorithm.
-- `maze_imperfect.py`: cycle creation and dead-end reduction.
-- `maze_solver.py`: BFS solver.
+### Package installation
+
+```bash
+python3 -m pip install mazegen-1.0.0-py3-none-any.whl
+```
+
+### Building the package
+
+```bash
+make build
+```
+
+The wheel is generated at the root of the repository.
+
+### Usage
+
+```python
+from mazegen import MazeGenerator
+
+generator = MazeGenerator(
+    width=20,
+    height=15,
+    entry=(0, 0),
+    exit=(19, 14),
+    perfect=True,
+    seed=42
+)
+
+grid, path = generator.generate()
+```
+
+### Custom parameters
+
+The generator accepts custom dimensions, entrance and exit coordinates, generation mode and an optional seed.
+
+The minimum maze size is 3x3. The 42 pattern is omitted when the maze is smaller than 9x7.
+
+### Accessing the maze and solution
+
+- `grid`: two-dimensional list of integers representing the maze walls.
+- `path`: list of coordinate tuples representing the shortest path.
+
+Calling `generate()` again produces another maze while preserving the generator's random state.
+
+Additional documentation is available in [mazegen/README.md](mazegen/README.md).
 
 ### MazeGenerator
 
@@ -159,7 +197,7 @@ The public interface will provide access to the generated maze structure and its
 
 **jcorrea:** configuration, initial grid, maze generation algorithms, BFS and integration.
 
-**hequeiro:** terminal visualization, animation, interactive menu, color themes, output and integration.
+**hequeiro:** terminal visualization, interactive menu, color themes, output and integration.
 
 Both members contributed to testing, debugging and technical decisions.
 

@@ -9,7 +9,7 @@ description = "Maze generator and solver"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE.md"]
-readme = "README.md"
+readme = "mazegen/README.md"
 authors = [
     { name = "hequeiro" },
     { name = "jcorrea" },

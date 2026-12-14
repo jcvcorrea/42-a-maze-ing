@@ -1,8 +1,10 @@
 PYTHON = python3
-NAME = a_maze_ing.py 
+NAME = a_maze_ing.py
 CONFIG = config.txt
-REMOVE = __pycache__ .mypy_cache
 VENV = .venv/bin/
+PACKAGE = mazegen-1.0.0-py3-none-any.whl
+REMOVE = __pycache__ mazegen/__pycache__ .mypy_cache
+BUILD_DIRS = build dist mazegen.egg-info
 
 run:
 	$(PYTHON) $(NAME) $(CONFIG)
@@ -11,7 +13,7 @@ debug:
 	$(PYTHON) -m pdb $(NAME) $(CONFIG)
 
 clean:
-	rm -rf $(REMOVE)
+	rm -rf $(REMOVE) $(BUILD_DIRS)
 
 lint:
 	$(VENV)flake8 .
@@ -21,8 +23,15 @@ lint-strict:
 	$(VENV)flake8 .
 	$(VENV)mypy . --strict
 
-install:
-	python3 -m venv .venv
+deps:
+	$(PYTHON) -m venv .venv
 	$(VENV)python -m pip install -r requirements.txt
 
-.PHONY: run debug clean lint lint-strict install
+build: deps
+	$(VENV)python -m build --wheel --outdir .
+	rm -rf $(BUILD_DIRS)
+
+install: build
+	$(VENV)python -m pip install --force-reinstall --no-deps $(PACKAGE)
+
+.PHONY: run debug clean lint lint-strict deps build install

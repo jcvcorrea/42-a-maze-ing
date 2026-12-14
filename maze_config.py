@@ -11,7 +11,6 @@ class MazeConfig:
         self.output_file: str | None = None
         self.perfect: bool | None = None
         self.seed: int | None = None
-        self.animation: bool | None = None
         self.theme: Theme = Theme.DEFAULT
 
     def parse(self, lines: list[str]) -> bool:
@@ -54,14 +53,6 @@ class MazeConfig:
                     self.perfect = bool(0)
             elif key == "seed":
                 self.seed = int(value)
-            elif key == "animation":
-                if value == "true":
-                    self.animation = True
-                elif value == "false":
-                    self.animation = False
-                else:
-                    raise ValueError("Invalid ANIMATION value. "
-                                     "Defaulting to False.")
             elif key == "theme":
                 self.theme = get_theme(value)
         except ValueError as e:

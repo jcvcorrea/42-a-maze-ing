@@ -8,3 +8,5 @@ teste.log
 maze.txt
 maze_analyzer.py
 build/
+dist/
+*.egg-info/
