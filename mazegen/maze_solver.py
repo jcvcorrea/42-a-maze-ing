@@ -1,4 +1,4 @@
-from maze_imperfect import DIRECTIONS
+from .maze_imperfect import DIRECTIONS
 from collections import deque
 
 

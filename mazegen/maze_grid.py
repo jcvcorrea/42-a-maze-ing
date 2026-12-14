@@ -1,4 +1,4 @@
-from _generator_config import _GeneratorConfig
+from ._generator_config import _GeneratorConfig
 
 
 def draw_four(maze: list[list[int]], center_ft: int, between_ft: int) -> None:

@@ -1,4 +1,3 @@
-from random import seed
 from time import sleep
 from maze_colors import Theme, get_theme
 

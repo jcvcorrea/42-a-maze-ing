@@ -1,9 +1,9 @@
 import random
-from _generator_config import _GeneratorConfig
-from maze_grid import grid_generator
-from maze_perfect import apply_perfect
-from maze_imperfect import apply_imperfect
-from maze_solver import solve_maze
+from ._generator_config import _GeneratorConfig
+from .maze_grid import grid_generator
+from .maze_perfect import apply_perfect
+from .maze_imperfect import apply_imperfect
+from .maze_solver import solve_maze
 
 
 class MazeGenerator:
@@ -24,13 +24,15 @@ class MazeGenerator:
     def generate(
         self
     ) -> tuple[list[list[int]], list[tuple[int, int]]]:
-        grid = grid_generator(self.width, self.height)
+        grid = grid_generator(self.config)
         if len(grid) == 0:
-            return
+            raise ValueError("Unable to initialize maze grid.")
 
-        snake_body = apply_perfect(grid, self.config)
+        snake_body = apply_perfect(grid, self.config, self.rng)
         if len(snake_body) == 0:
-            return
+            raise ValueError("Unable to generate maze.")
         if self.config.perfect is False:
-            apply_imperfect(grid)
+            apply_imperfect(grid, self.rng)
             snake_body = solve_maze(grid, self.config.entry, self.config.exit)
+        
+        return (grid, snake_body)
