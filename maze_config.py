@@ -22,13 +22,12 @@ class MazeConfig:
             if line[-1] == '\n':
                 line = line[:-1]
             if not (line.find("=") > 0 and not line[-1] == "="):
-                print("Ausência de chave ou valor em uma das "
-                      "linhas no arquivo de configuração")
+                print("Error: Missing key or value in the configuration file.")
                 return False
             key = line[:line.find("=")].strip().lower()
             value = line[line.find("=") + 1:].strip().lower()
             if len(key) <= 0 or len(value) <= 0:
-                print("Chave ou valor vazio no arquivo de configuração")
+                print("Error: Empty key or value in the configuration file.")
                 return False
             self.insert_key_value(key, value)
         return self.all_valid()
@@ -62,9 +61,8 @@ class MazeConfig:
                 elif value == "false":
                     self.animation = False
                 else:
-                    raise ValueError("Valor de Animation inválido. "
-                                     "Voltando para o default. "
-                                     "Animation False.")
+                    raise ValueError("Invalid ANIMATION value. "
+                                     "Defaulting to False.")
             elif key == "theme":
                 self.theme = get_theme(value)
         except ValueError as e:
@@ -74,22 +72,22 @@ class MazeConfig:
     def all_valid(self) -> bool:
         valid = True
         if self.width is None:
-            print("Faltando width válido")
+            print("Error: Missing or invalid WIDTH.")
             valid = False
         if self.height is None:
-            print("Faltando height válido")
+            print("Error: Missing or invalid HEIGHT.")
             valid = False
         if self.entry is None:
-            print("Faltando entry válido")
+            print("Error: Missing or invalid ENTRY.")
             valid = False
         if self.exit is None:
-            print("Faltando exit válido")
+            print("Error: Missing or invalid EXIT.")
             valid = False
         if self.output_file is None:
-            print("Faltando output_file válido")
+            print("Error: Missing or invalid OUTPUT_FILE.")
             valid = False
         if self.perfect is None:
-            print("Faltando perfect válido")
+            print("Error: Missing or invalid PERFECT.")
             valid = False
         return valid
 
@@ -105,21 +103,21 @@ class MazeConfig:
         if (
                 not 0 <= self.entry[0] < self.width or
                 not 0 <= self.entry[1] < self.height):
-            print("Erro de Configuração - Entrada impossível")
+            print("Error: ENTRY is out of bounds.")
             valid = False
         if (not self.width >= 3 or not self.height >= 3):
-            print("Erro de Configuração - Maze menor que mínimo 3x3")
+            print("Error: Minimum maze size is 3x3.")
             valid = False
         if (
                 not 0 <= self.exit[0] < self.width or
                 not 0 <= self.exit[1] < self.height):
-            print("Erro de Configuração - Saída impossível")
+            print("Error: EXIT is out of bounds.")
             valid = False
         if self.entry == self.exit:
-            print("Erro de Configuração - Entrada e Saída iguais")
+            print("Error: ENTRY and EXIT must be different.")
             valid = False
         if self.output_file == "a_maze_ing.py":
-            print("Erro de Configuração - Nome de Output File inválido")
+            print("Error: Invalid OUTPUT_FILE name.")
             valid = False
 
         if self.seed is not None:
@@ -129,4 +127,4 @@ class MazeConfig:
     def print_config(self) -> None:
         config_dict = vars(self)
         for key, value in config_dict.items():
-            print(f"{key}: {value} | Tipo: {type(value)}")
+            print(f"{key}: {value} | Type: {type(value)}")

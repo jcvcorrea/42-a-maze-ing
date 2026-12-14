@@ -12,13 +12,13 @@ import sys
 
 def main() -> None:
     if len(sys.argv) != 2:
-        return print("falta arquivo")
+        return print("Error: Missing configuration file argument.")
 
     config = MazeConfig()
 
     try:
         with open(sys.argv[1], "r") as file:
-            lines = file.readlines()  # ["linha1", "linha2", ..., ""]
+            lines = file.readlines()  # ["line1", "line2", ..., ""]
     except FileNotFoundError as file_error:
         return print(file_error)
     except PermissionError as perm_error:
@@ -49,7 +49,7 @@ def main() -> None:
     draw_maze(grid, snake_body, config.theme)
 
     if len(grid[0]) < 9 or len(grid) < 7:
-        print("Erro: Dimensões insuficientes para ter 42 no grid")
+        print("Warning: Maze is too small to include the 42 pattern.")
 
     menu(grid, snake_body, config)
 
@@ -82,7 +82,8 @@ def menu(
                 else:
                     draw_maze(grid, [config.entry, config.exit], config.theme)
                 if len(grid[0]) < 9 or len(grid) < 7:
-                    print("Erro: Dimensões insuficientes para ter 42 no grid")
+                    print("Warning: Maze is too small to include the 42 "
+                          "pattern.")
                 print_menu()
             case "2":
                 if path_shown is True:
@@ -122,7 +123,7 @@ def write_output(
         snake_body: list[tuple[int, int]],
         config: MazeConfig) -> None:
 
-    print(f"Salvando maze em {config.output_file}...")
+    print(f"Saving maze to {config.output_file}...")
     DIRECTIONS: dict[tuple[int, int], str] = {
             (0, -1): "S",
             (1, 0): "W",
