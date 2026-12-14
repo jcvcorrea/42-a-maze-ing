@@ -1,5 +1,5 @@
 from maze_config import MazeConfig
-from maze_grid import maze_generator
+from maze_grid import grid_generator
 from maze_perfect import apply_perfect
 from maze_imperfect import apply_imperfect
 from maze_graphics import draw_maze
@@ -33,7 +33,7 @@ def main() -> None:
             not isinstance(config.exit, tuple)):
         return
 
-    grid = maze_generator(config)
+    grid = grid_generator(config)
     if len(grid) == 0:
         return
 
@@ -69,7 +69,7 @@ def menu(
         choice = input("Select an option: ")
         match choice:
             case "1":
-                grid = maze_generator(config)
+                grid = grid_generator(config)
                 if len(grid) == 0:
                     break
                 apply_perfect(grid, config)

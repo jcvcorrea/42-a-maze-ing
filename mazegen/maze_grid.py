@@ -1,4 +1,4 @@
-from maze_config import MazeConfig
+from _generator_config import _GeneratorConfig
 
 
 def draw_four(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
@@ -29,7 +29,7 @@ def draw_two(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
 
 def insert_ft_entry_exit(
         maze: list[list[int]],
-        config: MazeConfig
+        config: _GeneratorConfig
         ) -> bool:
 
     if (
@@ -48,7 +48,7 @@ def insert_ft_entry_exit(
     return True
 
 
-def maze_generator(config: MazeConfig) -> list[list[int]]:
+def grid_generator(config: _GeneratorConfig) -> list[list[int]]:
     if (
             not isinstance(config.width, int) or
             not isinstance(config.height, int)):

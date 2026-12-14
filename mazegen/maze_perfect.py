@@ -1,9 +1,5 @@
-from maze_config import MazeConfig
-from maze_graphics import draw_maze
-
-
+from _generator_config import _GeneratorConfig
 import random
-import time
 
 
 def get_neighbors(
@@ -26,14 +22,15 @@ def get_neighbors(
 
 
 def maze_move(
-    config: MazeConfig,
+    config: _GeneratorConfig,
     path: list[tuple[int, int]],
-    grid: list[list[int]]
+    grid: list[list[int]],
+    rng: random.Random
 ) -> None:
     if not isinstance(config.width, int) or not isinstance(config.height, int):
         return
     options = get_neighbors(path[-1], config.width, config.height, grid)
-    next_position = random.choice(options)
+    next_position = rng.choice(options)
     if next_position in path:
         i = path.index(next_position)
         path[:] = path[:i + 1]
@@ -73,30 +70,25 @@ def build_path_walls(
 
 def apply_perfect(
         grid: list[list[int]],
-        config: MazeConfig) -> list[tuple[int, int]]:
+        config: _GeneratorConfig,
+        rng: random.Random) -> list[tuple[int, int]]:
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
         return []
     snake_body = [(config.entry[0], config.entry[1])]
-    i = 0
     while snake_body[-1] != (config.exit[0], config.exit[1]):
-        maze_move(config, snake_body, grid)
-        i += 1
-        if config.animation is True:
-            time.sleep(0.05)
-            snake_copy = snake_body.copy()
-            snake_copy.append(config.exit)
-            draw_maze(grid, snake_copy, config.theme)
+        maze_move(config, snake_body, grid, rng)
     build_path_walls(grid, snake_body)
-    complete_maze_branchs(grid, snake_body, config)
+    complete_maze_branchs(grid, snake_body, config, rng)
     return snake_body
 
 
 def complete_maze_branchs(
         grid: list[list[int]],
         snake_body: list[tuple[int, int]],
-        config: MazeConfig) -> None:
+        config: _GeneratorConfig,
+        rng: random.Random) -> None:
     unconnected: list[tuple[int, int]] = []
     connected: set[tuple[int, int]] = set(snake_body)
     for y, row in enumerate(grid):
@@ -104,15 +96,12 @@ def complete_maze_branchs(
             if grid[y][x] == 0:
                 unconnected.append((x, y))
     while len(unconnected) > 0:
-        random_start = random.choice(unconnected)
+        random_start = rng.choice(unconnected)
         branch_path: list[tuple[int, int]] = [random_start]
         x, y = branch_path[-1]
         while (x, y) not in connected:
-            maze_move(config, branch_path, grid)
+            maze_move(config, branch_path, grid, rng)
             x, y = branch_path[-1]
-            if config.animation is True:
-                time.sleep(0.05)
-                draw_maze(grid, branch_path, config.theme)
         build_path_walls(grid, branch_path)
         connected.update(branch_path)
         unconnected = []

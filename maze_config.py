@@ -119,9 +119,6 @@ class MazeConfig:
         if self.output_file == "a_maze_ing.py":
             print("Error: Invalid OUTPUT_FILE name.")
             valid = False
-
-        if self.seed is not None:
-            seed(self.seed)
         return valid
 
     def print_config(self) -> None:
