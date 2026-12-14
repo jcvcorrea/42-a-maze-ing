@@ -1,9 +1,6 @@
+from mazegen import MazeGenerator
 from maze_config import MazeConfig
-from maze_grid import grid_generator
-from maze_perfect import apply_perfect
-from maze_imperfect import apply_imperfect
 from maze_graphics import draw_maze
-from maze_solver import solve_maze
 from maze_colors import themes_menu
 
 
@@ -29,20 +26,27 @@ def main() -> None:
     if not config.validate():
         return
     if (
-            not isinstance(config.entry, tuple) or
-            not isinstance(config.exit, tuple)):
+        config.width is None or
+        config.height is None or
+        config.entry is None or
+        config.exit is None or
+        config.perfect is None
+    ):
         return
 
-    grid = grid_generator(config)
-    if len(grid) == 0:
+    try:
+        generator = MazeGenerator(
+            config.width,
+            config.height,
+            config.entry,
+            config.exit,
+            config.perfect,
+            config.seed
+        )
+        grid, snake_body = generator.generate()
+    except (ValueError, TypeError) as e:
+        print(e)
         return
-
-    snake_body = apply_perfect(grid, config)
-    if len(snake_body) == 0:
-        return
-    if config.perfect is False:
-        apply_imperfect(grid)
-        snake_body = solve_maze(grid, config.entry, config.exit)
 
     write_output(grid, snake_body, config)
 
@@ -51,13 +55,14 @@ def main() -> None:
     if len(grid[0]) < 9 or len(grid) < 7:
         print("Warning: Maze is too small to include the 42 pattern.")
 
-    menu(grid, snake_body, config)
+    menu(grid, snake_body, config, generator)
 
 
 def menu(
         grid: list[list[int]],
         snake_body: list[tuple[int, int]],
-        config: MazeConfig) -> None:
+        config: MazeConfig,
+        generator: MazeGenerator) -> None:
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
@@ -69,13 +74,11 @@ def menu(
         choice = input("Select an option: ")
         match choice:
             case "1":
-                grid = grid_generator(config)
-                if len(grid) == 0:
-                    break
-                apply_perfect(grid, config)
-                if config.perfect is False:
-                    apply_imperfect(grid)
-                snake_body = solve_maze(grid, config.entry, config.exit)
+                try:
+                    grid, snake_body = generator.generate()
+                except (ValueError, TypeError) as e:
+                    print(e)
+                    continue
                 write_output(grid, snake_body, config)
                 if path_shown is True:
                     draw_maze(grid, snake_body, config.theme)

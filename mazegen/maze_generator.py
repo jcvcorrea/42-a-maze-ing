@@ -34,5 +34,5 @@ class MazeGenerator:
         if self.config.perfect is False:
             apply_imperfect(grid, self.rng)
             snake_body = solve_maze(grid, self.config.entry, self.config.exit)
-        
+
         return (grid, snake_body)
