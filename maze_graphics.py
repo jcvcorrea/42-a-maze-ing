@@ -5,6 +5,7 @@ import os
 
 
 class Direction():
+    """Define bit masks for the four cardinal wall directions."""
     UP = 0b0001
     RIGHT = 0b0010
     DOWN = 0b0100
@@ -12,22 +13,60 @@ class Direction():
 
 
 def check_up(cell: int) -> bool:
+    """Check whether the north wall is closed.
+
+    Args:
+        cell: Integer representing a maze cell.
+
+    Returns:
+        True if the north wall is closed, otherwise False.
+    """
     return (cell & Direction.UP) == Direction.UP
 
 
 def check_right(cell: int) -> bool:
+    """Check whether the east wall is closed.
+
+    Args:
+        cell: Integer representing a maze cell.
+
+    Returns:
+        True if the east wall is closed, otherwise False.
+    """
     return (cell & Direction.RIGHT) == Direction.RIGHT
 
 
 def check_down(cell: int) -> bool:
+    """Check whether the south wall is closed.
+
+    Args:
+        cell: Integer representing a maze cell.
+
+    Returns:
+        True if the south wall is closed, otherwise False.
+    """
     return (cell & Direction.DOWN) == Direction.DOWN
 
 
 def check_left(cell: int) -> bool:
+    """Check whether the west wall is closed.
+
+    Args:
+        cell: Integer representing a maze cell.
+
+    Returns:
+        True if the west wall is closed, otherwise False.
+    """
     return (cell & Direction.LEFT) == Direction.LEFT
 
 
 def draw_top(row: list[int], colors: dict[str, str]) -> None:
+    """Draw the upper walls of a maze row.
+
+    Args:
+        row: List of maze cells.
+        colors: Color settings for terminal visualization.
+    """
     print(f"{colors['background']}{colors['wall_chars']}⢰", end="")
     for cell in row:
         num = cell
@@ -58,6 +97,12 @@ def draw_top(row: list[int], colors: dict[str, str]) -> None:
 
 
 def draw_middle(row: list[int], colors: dict[str, str]) -> None:
+    """Draw vertical walls, path markers and fully closed cells.
+
+    Args:
+        row: List of maze cells.
+        colors: Color settings for terminal visualization.
+    """
     print(f"{colors['background']}{colors['wall_chars']}⢸", end="")
     for cell in row:
         num = cell
@@ -87,6 +132,13 @@ def draw_bottom(
         current_row: list[int],
         next_row: list[int],
         colors: dict[str, str]) -> None:
+    """Draw the wall connections between two consecutive maze rows.
+
+    Args:
+        current_row: Current row of maze cells.
+        next_row: Following row of maze cells.
+        colors: Color settings for terminal visualization.
+    """
     print(f"{colors['background']}{colors['wall_chars']}⢸", end="")
     for index, cell in enumerate(current_row):
         num = cell
@@ -217,6 +269,12 @@ def draw_bottom(
 
 
 def draw_last_bottom(row: list[int], colors: dict[str, str]) -> None:
+    """Draw the bottom boundary of the maze.
+
+    Args:
+        row: Last row of maze cells.
+        colors: Color settings for terminal visualization.
+    """
     print(f"{colors['background']}{colors['wall_chars']}⠸", end="")
     for cell in row:
         num = cell
@@ -246,6 +304,15 @@ def draw_maze(
         grid: list[list[int]],
         snake_body: list[tuple[int, int]] = [],
         theme: Theme = Theme.DEFAULT) -> None:
+    """Display the maze using Unicode characters and ANSI colors.
+
+    Args:
+        grid: Original maze grid.
+        snake_body: Coordinates to highlight in the maze.
+        theme: Selected color theme.
+
+    The original grid is preserved by using a deep copy.
+    """
     colors = get_colors(theme)
     grid_copy = deepcopy(grid)
     if len(snake_body) > 0:

@@ -8,6 +8,18 @@ def get_neighbors(
     height: int,
     maze: list[list[int]],
 ) -> list[tuple[int, int]]:
+    """Find valid neighboring cells for a random walk.
+
+    Args:
+        position: Current cell coordinates (x, y).
+        width: Maze width in cells.
+        height: Maze height in cells.
+        maze: Maze grid.
+
+    Returns:
+        Neighboring coordinates within the maze boundaries,
+        excluding fully closed cells.
+    """
     x, y = position
     options = [(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)]
     valid_options: list[tuple[int, int]] = []
@@ -27,6 +39,14 @@ def maze_move(
     grid: list[list[int]],
     rng: random.Random
 ) -> None:
+    """Perform a random walk step and erase any resulting loop.
+
+    Args:
+        config: Internal maze generation configuration.
+        path: Current random walk path to modify.
+        grid: Maze grid.
+        rng: Random number generator.
+    """
     if not isinstance(config.width, int) or not isinstance(config.height, int):
         return
     options = get_neighbors(path[-1], config.width, config.height, grid)
@@ -42,6 +62,12 @@ def build_path_walls(
     grid: list[list[int]],
     path: list[tuple[int, int]]
 ) -> None:
+    """Build walls and open passages along the given path.
+
+    Args:
+        grid: Maze grid to modify.
+        path: List of connected cell coordinates.
+    """
     directions: dict[tuple[int, int], int] = {
         (0, -1): 1,
         (1, 0): 2,
@@ -72,6 +98,17 @@ def apply_perfect(
         grid: list[list[int]],
         config: _GeneratorConfig,
         rng: random.Random) -> list[tuple[int, int]]:
+    """Generate a perfect maze using Wilson's algorithm.
+
+    Args:
+        grid: Maze grid to modify.
+        config: Internal maze generation configuration.
+        rng: Random number generator.
+
+    Returns:
+        The unique path from the entrance to the exit,
+        or an empty list if the coordinates are invalid.
+    """
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
@@ -89,6 +126,14 @@ def complete_maze_branchs(
         snake_body: list[tuple[int, int]],
         config: _GeneratorConfig,
         rng: random.Random) -> None:
+    """Connect remaining cells using loop-erased random walks.
+
+    Args:
+        grid: Maze grid to modify.
+        snake_body: Initial path connecting the entrance and exit.
+        config: Internal maze generation configuration.
+        rng: Random number generator.
+    """
     unconnected: list[tuple[int, int]] = []
     connected: set[tuple[int, int]] = set(snake_body)
     for y, row in enumerate(grid):

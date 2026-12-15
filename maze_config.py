@@ -1,9 +1,10 @@
-from time import sleep
 from maze_colors import Theme, get_theme
 
 
 class MazeConfig:
+    """Manage the application configuration and validate its parameters."""
     def __init__(self) -> None:
+        """Initialize configuration attributes with default values."""
         self.width: int | None = None
         self.height: int | None = None
         self.entry: tuple[int, int] | None = None
@@ -14,6 +15,15 @@ class MazeConfig:
         self.theme: Theme = Theme.DEFAULT
 
     def parse(self, lines: list[str]) -> bool:
+        """Parse configuration lines in KEY=VALUE format.
+
+        Args:
+            lines: Lines read from the configuration file.
+
+        Returns:
+            True if parsing succeeds and all mandatory parameters
+            are present, otherwise False.
+        """
         for line in lines:
             if not line or line[0] == '\n' or line[0] == '#':
                 continue
@@ -31,6 +41,14 @@ class MazeConfig:
         return self.all_valid()
 
     def insert_key_value(self, key: str, value: str) -> None:
+        """Convert and assign a configuration key-value pair.
+
+        Args:
+            key: Configuration parameter name.
+            value: Configuration parameter value as a string.
+
+        Invalid conversions are handled by displaying an error message.
+        """
         try:
             if key == "width":
                 self.width = int(value)
@@ -61,9 +79,13 @@ class MazeConfig:
                 self.theme = get_theme(value)
         except ValueError as e:
             print(e)
-            sleep(1.2)
 
     def all_valid(self) -> bool:
+        """Check whether all mandatory configuration attributes are set.
+
+        Returns:
+            True if all mandatory attributes are present, otherwise False.
+        """
         valid = True
         if self.width is None:
             print("Error: Missing or invalid WIDTH.")
@@ -86,6 +108,12 @@ class MazeConfig:
         return valid
 
     def validate(self) -> bool:
+        """Validate maze dimensions, coordinates and output filename.
+
+        Returns:
+            True if the configuration satisfies the checked constraints,
+            otherwise False.
+        """
         if (
                 self.width is None or
                 self.height is None or
@@ -116,6 +144,7 @@ class MazeConfig:
         return valid
 
     def print_config(self) -> None:
+        """Display configuration attributes, values and their types."""
         config_dict = vars(self)
         for key, value in config_dict.items():
             print(f"{key}: {value} | Type: {type(value)}")

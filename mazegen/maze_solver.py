@@ -6,6 +6,15 @@ def get_walkable_neighbors(
     grid: list[list[int]],
     position: tuple[int, int]
 ) -> list[tuple[int, int]]:
+    """Find accessible neighboring cells from a given position.
+
+    Args:
+        grid: Maze grid.
+        position: Current cell coordinates (x, y).
+
+    Returns:
+        A list of neighboring coordinates connected by open passages.
+    """
     x, y = position
     cell = grid[y][x]
     height = len(grid)
@@ -30,6 +39,17 @@ def solve_maze(
         entry: tuple[int, int],
         exit: tuple[int, int],
 ) -> list[tuple[int, int]]:
+    """Find the shortest path using Breadth-First Search (BFS).
+
+    Args:
+        grid: Maze grid.
+        entry: Entrance coordinates (x, y).
+        exit: Exit coordinates (x, y).
+
+    Returns:
+        An ordered list of coordinates representing the shortest
+        path from the entrance to the exit.
+    """
     queue: deque[tuple[int, int]] = deque([entry])
     visited: set[tuple[int, int]] = {entry}
     predecessor: dict[tuple[int, int], tuple[int, int]] = {}

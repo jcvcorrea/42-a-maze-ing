@@ -8,6 +8,7 @@ from enum import Enum
 
 
 class Color():
+    """Define ANSI escape codes for terminal colors and text styles."""
     BACKGROUND = "\033[48;2;107;039;055m"
 
     WINE = "\033[38;2;107;039;055m"
@@ -64,6 +65,7 @@ class Color():
 
 
 class Theme(Enum):
+    """Define predefined color themes for maze visualization."""
     DEFAULT = {
         "wall_chars": Color.ORANGE,
         "background": Color.WINE_BG,
@@ -119,6 +121,14 @@ themes = list(Theme.__members__.keys())
 
 
 def get_theme(theme: str) -> Theme:
+    """Retrieve a theme by its name.
+
+    Args:
+        theme: Theme name, case-insensitive.
+
+    Returns:
+        The corresponding theme, or the default theme if not found.
+    """
     theme = theme.upper()
     if theme in themes:
         return Theme[theme]
@@ -127,10 +137,23 @@ def get_theme(theme: str) -> Theme:
 
 
 def get_colors(theme: Theme) -> dict[str, str]:
+    """Retrieve the color settings of a selected theme.
+
+    Args:
+        theme: Selected color theme.
+
+    Returns:
+        A dictionary mapping visual elements to ANSI color codes.
+    """
     return theme.value[0]
 
 
 def themes_menu(config: MazeConfig) -> None:
+    """Display available themes and update the selected theme.
+
+    Args:
+        config: Application configuration to modify.
+    """
     print("=== Themes ===")
     for i, theme in enumerate(themes):
         print(f"{i + 1}: {str(theme).capitalize()}")

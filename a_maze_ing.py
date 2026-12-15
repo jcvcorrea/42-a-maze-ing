@@ -8,6 +8,12 @@ import sys
 
 
 def main() -> None:
+    """Run the maze application.
+
+    Read and validate the configuration file, initialize the maze
+    generator, display the generated maze, write the output file
+    and start the interactive menu.
+    """
     if len(sys.argv) != 2:
         return print("Error: Missing configuration file argument.")
 
@@ -63,6 +69,17 @@ def menu(
         snake_body: list[tuple[int, int]],
         config: MazeConfig,
         generator: MazeGenerator) -> None:
+    """Handle user interactions with the maze application.
+
+    Args:
+        grid: Current maze grid.
+        snake_body: Coordinates of the shortest path.
+        config: Application configuration.
+        generator: Maze generator instance used for regeneration.
+
+    Allow maze regeneration, path visibility changes, theme
+    selection and application termination.
+    """
     if (
             not isinstance(config.entry, tuple) or
             not isinstance(config.exit, tuple)):
@@ -114,6 +131,7 @@ def menu(
 
 
 def print_menu() -> None:
+    """Display the available interactive menu options."""
     print("=== A-Maze-ing ===")
     print("1. Re-generate a new maze")
     print("2. Show / Hide the shortest path")
@@ -125,6 +143,18 @@ def write_output(
         grid: list[list[int]],
         snake_body: list[tuple[int, int]],
         config: MazeConfig) -> None:
+    """Write the maze and its solution to the output file.
+
+    Args:
+        grid: Maze grid containing wall bit masks.
+        snake_body: Coordinates of the shortest path.
+        config: Application configuration containing the output
+            filename, entrance and exit coordinates.
+
+    The maze is written in hexadecimal format and the shortest
+    path is represented using cardinal directions (N, E, S, W).
+    File system errors are handled by displaying error messages.
+    """
 
     print(f"Saving maze to {config.output_file}...")
     DIRECTIONS: dict[tuple[int, int], str] = {

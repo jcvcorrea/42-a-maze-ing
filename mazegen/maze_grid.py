@@ -2,6 +2,13 @@ from ._generator_config import _GeneratorConfig
 
 
 def draw_four(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
+    """Draw the digit 4 using fully closed maze cells.
+
+    Args:
+        maze: Maze grid to modify.
+        center_ft: Vertical center of the 42 pattern.
+        between_ft: Horizontal center of the 42 pattern.
+    """
     maze[center_ft-2][between_ft-3] = 15
     maze[center_ft-1][between_ft-3] = 15
     maze[center_ft-2][between_ft-1] = 15
@@ -14,6 +21,13 @@ def draw_four(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
 
 
 def draw_two(maze: list[list[int]], center_ft: int, between_ft: int) -> None:
+    """Draw the digit 2 using fully closed maze cells.
+
+    Args:
+        maze: Maze grid to modify.
+        center_ft: Vertical center of the 42 pattern.
+        between_ft: Horizontal center of the 42 pattern.
+    """
     maze[center_ft][between_ft+1] = 15
     maze[center_ft][between_ft+2] = 15
     maze[center_ft][between_ft+3] = 15
@@ -31,6 +45,16 @@ def insert_ft_entry_exit(
         maze: list[list[int]],
         config: _GeneratorConfig
         ) -> bool:
+    """Insert the 42 pattern and check for coordinate conflicts.
+
+    Args:
+        maze: Maze grid to modify.
+        config: Internal maze generation configuration.
+
+    Returns:
+        True if the pattern is inserted without overlapping
+        the entrance or exit, otherwise False.
+    """
 
     if (
             not isinstance(config.width, int) or
@@ -49,6 +73,15 @@ def insert_ft_entry_exit(
 
 
 def grid_generator(config: _GeneratorConfig) -> list[list[int]]:
+    """Initialize the maze grid and insert the 42 pattern.
+
+    Args:
+        config: Internal maze generation configuration.
+
+    Returns:
+        The initialized maze grid, or an empty list if
+        initialization fails.
+    """
     if (
             not isinstance(config.width, int) or
             not isinstance(config.height, int)):

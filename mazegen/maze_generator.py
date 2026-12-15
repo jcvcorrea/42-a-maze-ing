@@ -7,6 +7,7 @@ from .maze_solver import solve_maze
 
 
 class MazeGenerator:
+    """Generate and solve perfect and non-perfect mazes."""
     def __init__(
         self,
         width: int,
@@ -16,6 +17,20 @@ class MazeGenerator:
         perfect: bool,
         seed: int | None = None
     ) -> None:
+        """Initialize the maze generator.
+
+        Args:
+            width: Maze width in cells.
+            height: Maze height in cells.
+            entry: Entrance coordinates (x, y).
+            exit: Exit coordinates (x, y).
+            perfect: Whether to generate a perfect maze.
+            seed: Optional seed for reproducible generation.
+
+        Raises:
+            TypeError: If a parameter has an invalid type.
+            ValueError: If a parameter has an invalid value.
+        """
         self.config = _GeneratorConfig(width, height, entry, exit,
                                        perfect, seed)
         self.config.validate()
@@ -24,6 +39,14 @@ class MazeGenerator:
     def generate(
         self
     ) -> tuple[list[list[int]], list[tuple[int, int]]]:
+        """Generate a maze and its shortest path.
+
+        Returns:
+            A tuple containing the maze grid and the shortest path.
+
+        Raises:
+            ValueError: If maze generation fails.
+        """
         grid = grid_generator(self.config)
         if len(grid) == 0:
             raise ValueError("Unable to initialize maze grid.")

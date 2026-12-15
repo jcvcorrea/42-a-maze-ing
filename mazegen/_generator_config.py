@@ -1,4 +1,5 @@
 class _GeneratorConfig:
+    """Store and validate internal maze generation parameters."""
     def __init__(
             self,
             width: int,
@@ -8,6 +9,16 @@ class _GeneratorConfig:
             perfect: bool,
             seed: int | None = None,
     ) -> None:
+        """Initialize the internal generator configuration.
+
+        Args:
+            width: Maze width in cells.
+            height: Maze height in cells.
+            entry: Entrance coordinates (x, y).
+            exit: Exit coordinates (x, y).
+            perfect: Whether to generate a perfect maze.
+            seed: Optional seed for reproducible generation.
+        """
         self.width: int = width
         self.height: int = height
         self.entry: tuple[int, int] = entry
@@ -16,6 +27,12 @@ class _GeneratorConfig:
         self.seed: int | None = seed
 
     def validate(self) -> None:
+        """Validate parameter types and maze constraints.
+
+        Raises:
+            TypeError: If a parameter has an invalid type.
+            ValueError: If dimensions or coordinates are invalid.
+        """
         if type(self.width) is not int:
             raise TypeError("WIDTH must be an integer.")
         if type(self.height) is not int:
