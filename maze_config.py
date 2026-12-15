@@ -37,10 +37,14 @@ class MazeConfig:
             elif key == "height":
                 self.height = int(value)
             elif key == "entry":
+                if value.count(",") != 1:
+                    raise ValueError("Invalid coordinate format.")
                 self.entry = (
                         int(value[:value.find(",")]),
                         int(value[value.find(",") + 1:]))
             elif key == "exit":
+                if value.count(",") != 1:
+                    raise ValueError("Invalid coordinate format.")
                 self.exit = (
                         int(value[:value.find(",")]),
                         int(value[value.find(",") + 1:]))
